@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aman Maner, DevOps engineer</title>
+<meta name="description" content="Aman Maner is a DevOps and cloud engineer in Pune and Navi Mumbai, working with AWS, Docker, Kubernetes, Terraform, Jenkins and GitHub Actions.">
+<meta property="og:title" content="Aman Maner, DevOps engineer">
+<meta property="og:description" content="AWS deployments, CI/CD pipelines and release checks. See projects, experience and skills.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f4b63f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to content</a>
+<header class="top">
+  <a class="name" href="#home">Aman Maner</a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="intro">
+    <h1>I get releases out safely, and back again if they break.</h1>
+    <div>
+      <p>I'm Aman Maner, a QA and DevOps engineer working with AWS, Docker, Kubernetes and CI/CD pipelines. Based in Pune and Navi Mumbai, and open to DevOps, cloud and SRE roles.</p>
+      <p class="links"><a class="btn" href="#projects">See my projects</a><a href="https://www.linkedin.com/in/aman-maner">LinkedIn</a><a href="https://github.com/amanmaner011">GitHub</a></p>
+    </div>
+  </div>
+  <svg id="port" viewBox="0 60 1400 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A container port. A crane carries a container marked Release from the quay to a ship stacked with containers named after tools I use."></svg>
+</section>
+
+<section class="control" aria-label="Release demo">
+  <ol id="steps"><li>Build</li><li>Test</li><li>Scan</li><li>Deploy</li><li>Health check</li></ol>
+  <div class="run">
+    <button class="btn" id="ship" type="button">Ship a release</button>
+    <label for="bad"><input type="checkbox" id="bad"> Make it a bad build</label>
+    <p id="status" role="status">Work the crane: ship a release, then try a bad one.</p>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <h2>Work</h2>
+  <div class="job">
+    <div>
+      <h3>Associate QA-DevOps Engineer</h3>
+      <p>Cogitate Technology Solutions, Navi Mumbai<br>July 2025 to present</p>
+      <p>Cogitate builds software for property and casualty insurance.</p>
+      <p class="award"><b>Performance Award</b> July 2026, after leading QA on change requests and state additions for the GPC project.</p>
+    </div>
+    <dl>
+      <div><dt>Pipelines</dt><dd>Maintain Jenkins and GitHub Actions pipelines for build, test and deploy, with release checks and a rollback path.</dd></div>
+      <div><dt>Cloud</dt><dd>Deploy and support applications on AWS: EC2, S3, IAM, VPC, RDS and CloudWatch.</dd></div>
+      <div><dt>Release checks</dt><dd>Check Docker builds and Kubernetes pod health before each release, so failures show up before users see them.</dd></div>
+      <div><dt>Troubleshooting</dt><dd>Watch health and availability in CloudWatch, and trace problems through Linux logs to the root cause.</dd></div>
+      <div><dt>Automation</dt><dd>Wrote Python and Bash scripts for repetitive tasks, <strong>cutting manual effort by about 30%</strong>.</dd></div>
+      <div><dt>Access</dt><dd>Review IAM policies, security groups and network rules before release, to keep access no wider than needed.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band projects" id="projects">
+  <h2>Projects</h2>
+  <div id="featured"></div>
+  <h3 class="more">More projects</h3>
+  <ul id="others"></ul>
+</section>
+
+<section class="band" id="skills">
+  <h2>Skills</h2>
+  <dl class="skills" id="skillset"></dl>
+</section>
+
+<section class="band study">
+  <div>
+    <h2>Education</h2>
+    <h3>B.Tech, Computer Science and Engineering (Artificial Intelligence)</h3>
+    <p>PCET's Nutan College of Engineering and Research, Talegaon, Pune<br>December 2021 to June 2025. CGPA 7.5</p>
+  </div>
+  <div>
+    <h2>Courses and certifications</h2>
+    <ul>
+      <li>CNSP, Certified Network Security Practitioner <span>The SecOps Group</span></li>
+      <li>Google Cybersecurity Professional <span>Coursera</span></li>
+      <li>Automate Cybersecurity Tasks with Python <span>Coursera</span></li>
+      <li>DevOps Zero to Hero <span>KodeKloud</span></li>
+      <li>CompTIA Linux+ course <span>ITPro / ACI Learning</span></li>
+      <li>CompTIA Network+ course <span>LinkedIn Learning</span></li>
+      <li>AWS Cloud Practitioner and AI Practitioner <span>In progress</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <h2>Hiring for DevOps, cloud or SRE?</h2>
+  <p>Message me on LinkedIn. I'm happy to walk through any of these projects, including what went wrong.</p>
+  <p class="links"><a class="btn" href="https://www.linkedin.com/in/aman-maner">Message me on LinkedIn</a><a href="https://github.com/amanmaner011">See my code on GitHub</a></p>
+</section>
+</main>
+<footer><span>Aman Maner</span><span>Pune and Navi Mumbai, India</span><a href="#home">Back to top</a></footer>
+<noscript><p style="padding:20px">Turn on JavaScript to see the project list, or browse it at github.com/amanmaner011.</p></noscript>
+<script src="script.js"></script>
+</body>
+</html>
