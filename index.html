@@ -6,138 +6,88 @@
 <title>Aman Maner, DevOps engineer</title>
 <meta name="description" content="Aman Maner is a DevOps and cloud engineer in Pune and Navi Mumbai, working with AWS, Docker, Kubernetes, Terraform, Jenkins and GitHub Actions.">
 <meta property="og:title" content="Aman Maner, DevOps engineer">
-<meta property="og:description" content="AWS deployments, CI/CD pipelines and release checks. See projects, experience and skills.">
+<meta property="og:description" content="I keep software running, even when it breaks. See my work and projects.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://amanmaner011.github.io/Personal-Portfolio-Website/">
-<meta property="og:image" content="https://amanmaner011.github.io/Personal-Portfolio-Website/preview.png?v=3">
+<meta property="og:image" content="https://amanmaner011.github.io/Personal-Portfolio-Website/preview.png?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The name Aman in giant letters behind an illustrated container port at night, where a crane loads a ship.">
+<meta property="og:image:alt" content="Fine green threads that start tangled and settle into order, above the name Aman Maner.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0a0b0e">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#e9eee6">
+<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
-<link rel="stylesheet" href="style.css?v=15">
-<script>try{if(localStorage.mode==="tech")document.documentElement.dataset.mode="tech"}catch{}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&display=swap">
+<link rel="stylesheet" href="style.css?v=20">
+<script>document.documentElement.classList.add("js");try{if(localStorage.mode==="tech")document.documentElement.dataset.mode="tech"}catch{}</script>
 </head>
 <body>
-<a class="skip" href="#work">Skip to content</a>
-<header class="top">
+<a class="skip" href="#about">Skip to content</a>
+<canvas id="threads" aria-hidden="true"></canvas>
+<header>
   <a class="name" href="#home">Aman Maner</a>
-  <nav aria-label="Main" id="links"><a href="#voyage">Voyage</a><a href="#cases">Mysteries</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
-  <div class="switch" role="group" aria-label="How should this site talk to you?"><button type="button" data-set="plain">Plain<span class="wide">&nbsp;English</span></button><button type="button" data-set="tech">Technical</button></div>
-  <button type="button" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+  <div class="switch" role="group" aria-label="How should this site talk to you?"><button type="button" data-set="plain">Plain</button><button type="button" data-set="tech">Technical</button></div>
 </header>
 
 <main>
 <section class="hero" id="home">
-  <h1 id="big" aria-label="Aman Maner, DevOps engineer"><span aria-hidden="true">A</span><span aria-hidden="true">M</span><span aria-hidden="true">A</span><span aria-hidden="true">N</span></h1>
-  <svg id="port" viewBox="0 60 1400 440" preserveAspectRatio="xMidYMax slice" role="group" aria-label="A container port. Each container is a tool I use: select one to find out what it does."></svg>
-  <div class="foot">
-    <p><span class="p">I get new software out safely, and back again if it breaks.</span><span class="t">DevOps engineer. I get releases out safely, and back again if they break.</span></p>
-    <p class="links"><a class="btn" href="#voyage">Start the voyage</a><a href="https://www.linkedin.com/in/aman-maner">LinkedIn</a><a href="https://github.com/amanmaner011">GitHub</a></p>
-  </div>
-  <p id="tip" role="status" hidden></p>
+  <div class="try"><p id="said" role="status">Touch the threads, or</p><button type="button" id="break">Break it</button></div>
+  <h1><span class="rise"><span>Aman Maner</span></span></h1>
+  <p class="line"><span class="p">I keep software running, even when it breaks.</span><span class="t">DevOps engineer. AWS, Docker, Kubernetes, CI/CD.</span></p>
 </section>
 
-<section class="control" aria-label="Release demo">
-  <div class="kit"><p>Tap a tool to see what it does</p><div id="chips"></div><p id="chipsay" role="status"></p></div>
-  <div class="run">
-    <button class="btn" id="ship" type="button"><span class="p">Send a new version</span><span class="t">Ship a release</span></button>
-    <label for="bad"><input type="checkbox" id="bad"> <span class="p">Make it a broken one</span><span class="t">Fail the health check</span></label>
-    <p id="status" role="status"><span class="p">Work the crane: send a new version, then try a broken one.<span class="hint"> Or click any container to see what it does.</span></span><span class="t">Run the pipeline, then fail its health check.<span class="hint"> Or click any container to see how I use it.</span></span></p>
-  </div>
-  <ol id="steps"><li><span class="p">Pack it</span><span class="t">Build</span></li><li><span class="p">Test it</span><span class="t">Test</span></li><li><span class="p">Inspect it</span><span class="t">Scan</span></li><li><span class="p">Send it</span><span class="t">Deploy</span></li><li><span class="p">Check it</span><span class="t">Health check</span></li></ol>
+<section class="sheet" id="about">
+  <p class="read"><span class="p">When an app on your phone updates overnight and still works in the morning, someone like me made sure of it. I test each new version, send it out, and bring the old one back fast if anything goes wrong.</span><span class="t">I'm a QA and DevOps engineer. I run Jenkins and GitHub Actions pipelines, deploy to AWS, check Docker builds and pod health before each release, and keep a rollback path ready.</span></p>
 </section>
 
-<section class="about" aria-label="About Aman">
-  <div class="hello"><h2>Hi, I'm Aman.</h2>
-    <p><span class="p">When an app on your phone updates overnight and still works in the morning, someone like me made sure of it. New to all this? Stay in plain English. Engineer? Switch to technical at the top.</span><span class="t">I'm a QA and DevOps engineer working with AWS, Docker, Kubernetes and CI/CD. The code on this site comes from my own repos.</span></p>
-  </div>
-  <dl>
-    <div><dt>Now</dt><dd>Associate QA-DevOps Engineer at Cogitate Technology Solutions, since July 2025</dd></div>
-    <div><dt>Recognition</dt><dd>Performance Award, July 2026</dd></div>
-    <div><dt>Works with</dt><dd>AWS, Docker, Kubernetes, Terraform, Jenkins, GitHub Actions, Linux, Python</dd></div>
-    <div><dt>Looking for</dt><dd>DevOps, cloud and SRE roles. Based in Pune and Navi Mumbai</dd></div>
-  </dl>
-  <p class="links"><a href="#work">Go straight to my work</a><a href="#contact">Contact me</a></p>
-</section>
-
-<section class="voyage" id="voyage" aria-label="Follow one release">
-  <div class="stage"><svg id="sail" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg></div>
-  <div id="stops"></div>
-</section>
-
-<section class="band cases" id="cases">
-  <h2><span class="p">Something is broken. Can you find out why?</span><span class="t">Three real incidents. Find the root cause.</span></h2>
-  <p class="lead"><span class="p">These three problems really happened to me while I was putting a small notes app online. Look at the clues, then choose a fix. You need no computer knowledge.</span><span class="t">All three happened while I deployed the notes app to EC2. Run the checks, then pick the fix. Terminal output is shortened for the page.</span></p>
-  <div id="tabs" role="group" aria-label="Choose a mystery"></div>
-  <div id="case"></div>
-</section>
-
-<section class="band light" id="work">
+<section class="sheet" id="work">
   <h2>Work</h2>
   <div class="job">
     <div>
       <h3>Associate QA-DevOps Engineer</h3>
       <p>Cogitate Technology Solutions, Navi Mumbai<br>July 2025 to present</p>
-      <p><span class="p">Cogitate makes the software that insurance companies run on. My job is making sure each new version works, and keeps working.</span><span class="t">Cogitate builds software for property and casualty insurance.</span></p>
-      <p class="award"><b>Performance Award</b> July 2026, after leading <span class="p">the testing that got an insurance project ready for release, and signing it off.</span><span class="t">QA on change requests and state additions for the GPC project, through to release sign-off.</span></p>
+      <p class="award">Performance Award, July 2026</p>
     </div>
-    <dl>
-      <div><dt><span class="p">Moving new versions out</span><span class="t">Pipelines</span></dt><dd><span class="p">I look after the automatic assembly line that builds, tests and sends out new versions, and can undo a bad one quickly.</span><span class="t">Maintain Jenkins and GitHub Actions pipelines for build, test and deploy, with release checks and a rollback path.</span></dd></div>
-      <div><dt><span class="p">Running the computers</span><span class="t">Cloud</span></dt><dd><span class="p">The apps run on computers rented from Amazon. I set the apps up there and keep them healthy.</span><span class="t">Deploy and support applications on AWS: EC2, S3, IAM, VPC, RDS and CloudWatch.</span></dd></div>
-      <div><dt><span class="p">Checking before launch</span><span class="t">Release checks</span></dt><dd><span class="p">I inspect every new version before launch, so problems turn up in front of me and not in front of customers.</span><span class="t">Check Docker builds and Kubernetes pod health before each release, so failures show up before users see them.</span></dd></div>
-      <div><dt><span class="p">Finding the real cause</span><span class="t">Troubleshooting</span></dt><dd><span class="p">When something goes wrong, I follow the trail in the records until I find what actually caused it.</span><span class="t">Watch health and availability in CloudWatch, and trace problems through Linux logs to the root cause.</span></dd></div>
-      <div><dt><span class="p">Handing chores to scripts</span><span class="t">Automation</span></dt><dd><span class="p">I wrote small programs that do repetitive chores, <strong>cutting manual work by about 30%</strong>.</span><span class="t">Wrote Python and Bash scripts for repetitive tasks, <strong>cutting manual effort by about 30%</strong>.</span></dd></div>
-      <div><dt><span class="p">Holding the keys</span><span class="t">Access</span></dt><dd><span class="p">I check who can open which doors, so nobody has more access than their job needs.</span><span class="t">Review IAM policies, security groups and network rules before release, to keep access no wider than needed.</span></dd></div>
-    </dl>
-  </div>
-</section>
-
-<section class="band projects" id="projects">
-  <h2>Projects</h2>
-  <div id="featured"></div>
-  <h3 class="more">More projects</h3>
-  <ul id="others"></ul>
-</section>
-
-<section class="band light" id="skills">
-  <h2>Skills</h2>
-  <p class="key"><i></i> Black means I use it in my job. Grey means I use it in my own projects.</p>
-  <dl class="skills" id="skillset"></dl>
-</section>
-
-<section class="band study light">
-  <div>
-    <h2>Education</h2>
-    <h3>B.Tech, Computer Science and Engineering (Artificial Intelligence)</h3>
-    <p>PCET's Nutan College of Engineering and Research, Talegaon, Pune<br>December 2021 to June 2025. CGPA 7.5</p>
-  </div>
-  <div>
-    <h2>Courses and certifications</h2>
     <ul>
-      <li>CNSP, Certified Network Security Practitioner <span>The SecOps Group</span></li>
-      <li>Google Cybersecurity Professional <span>Coursera</span></li>
-      <li>Automate Cybersecurity Tasks with Python <span>Coursera</span></li>
-      <li>DevOps Zero to Hero <span>KodeKloud</span></li>
-      <li>CompTIA Linux+ course <span>ITPro / ACI Learning</span></li>
-      <li>CompTIA Network+ course <span>LinkedIn Learning</span></li>
-      <li>AWS Cloud Practitioner and AI Practitioner <span>In progress</span></li>
+      <li><span class="p">I look after the automatic line that builds, tests and sends out new versions.</span><span class="t">Maintain Jenkins and GitHub Actions pipelines for build, test and deploy, with rollback.</span></li>
+      <li><span class="p">I run the apps on computers rented from Amazon, and keep them healthy.</span><span class="t">Deploy and support apps on AWS: EC2, S3, IAM, VPC, RDS and CloudWatch.</span></li>
+      <li><span class="p">I find problems before customers do, and trace them to the real cause.</span><span class="t">Check releases before they ship, and trace failures through Linux logs to the root cause.</span></li>
+      <li><span class="p">I hand boring chores to small programs, which cut manual work by about 30%.</span><span class="t">Automate repetitive tasks in Python and Bash, cutting manual effort by about 30%.</span></li>
     </ul>
   </div>
 </section>
 
-<section class="band contact" id="contact">
-  <h2>Let's talk.</h2>
-  <p><span class="p">Need someone to keep things running?</span><span class="t">Hiring for DevOps, cloud or SRE?</span> <span class="p">Not technical, but know a team that is? Send them this page.</span><span class="t">Email me or message me on LinkedIn.</span> I'm happy to walk through any of these projects, including what went wrong.</p>
-  <p class="links"><a class="btn" href="mailto:amanmaner011@gmail.com">Email me</a><a href="mailto:amanmaner011@gmail.com">amanmaner011@gmail.com</a><a href="https://www.linkedin.com/in/aman-maner">Message me on LinkedIn</a><a href="https://github.com/amanmaner011">See my code on GitHub</a></p>
+<section class="sheet" id="projects">
+  <h2>Projects</h2>
+  <div id="featured"></div>
+  <ul id="others"></ul>
+</section>
+
+<section class="sheet" id="fix">
+  <h2><span class="p">Could you do my job?</span><span class="t">Find the root cause</span></h2>
+  <div id="quiz"></div>
+</section>
+
+<section class="sheet" id="skills">
+  <h2>Skills</h2>
+  <div class="pair">
+    <div><h3>In my job</h3><p>AWS, Docker, Kubernetes, Jenkins, GitHub Actions, CloudWatch, Linux, Python, Bash</p></div>
+    <div><h3>In my own projects</h3><p>Terraform, Ansible, Helm, EKS, Prometheus, Grafana, Nginx, PostgreSQL, MySQL, MongoDB, Redis</p></div>
+    <div><h3>Education</h3><p>B.Tech, Computer Science and Engineering (Artificial Intelligence)</p><small>PCET's Nutan College of Engineering and Research, Talegaon, Pune. 2021 to 2025, CGPA 7.5</small></div>
+    <div><h3>Courses and certifications</h3><p>CNSP, Google Cybersecurity Professional, DevOps Zero to Hero</p><small>Also Python for cybersecurity, and CompTIA Linux+ and Network+ courses. AWS Cloud Practitioner and AI Practitioner in progress.</small></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Let's talk</h2>
+  <p><span class="p">Need someone to keep things running?</span><span class="t">Hiring for DevOps, cloud or SRE?</span> I'm in Pune and Navi Mumbai.</p>
+  <p class="links"><a class="btn" href="mailto:amanmaner011@gmail.com">amanmaner011@gmail.com</a><a href="https://www.linkedin.com/in/aman-maner">LinkedIn</a><a href="https://github.com/amanmaner011">GitHub</a></p>
 </section>
 </main>
-<footer><span>Aman Maner</span><span>Pune and Navi Mumbai, India</span><a href="#home">Back to top</a></footer>
-<noscript><p style="padding:20px">Turn on JavaScript to see the voyage, mysteries and projects, or browse it at github.com/amanmaner011.</p></noscript>
-<script src="script.js?v=15"></script>
+<noscript><p style="padding:20px">Turn on JavaScript to see the projects, or browse them at github.com/amanmaner011.</p></noscript>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous"></script>
+<script src="script.js?v=20"></script>
 </body>
 </html>
