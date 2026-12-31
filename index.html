@@ -8,12 +8,18 @@
 <meta property="og:title" content="Aman Maner, DevOps engineer">
 <meta property="og:description" content="AWS deployments, CI/CD pipelines and release checks. See projects, experience and skills.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://amanmaner011.github.io/Personal-Portfolio-Website/">
+<meta property="og:image" content="https://amanmaner011.github.io/Personal-Portfolio-Website/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An illustrated container port with a crane loading a ship, under the words: I get new software out safely, and back again if it breaks.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f4b63f">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=6">
 <script>try{if(localStorage.mode==="tech")document.documentElement.dataset.mode="tech"}catch{}</script>
 </head>
 <body>
@@ -34,16 +40,28 @@
     </div>
   </div>
   <svg id="port" viewBox="0 60 1400 440" preserveAspectRatio="xMidYMax slice" role="group" aria-label="A container port. Each container is a tool I use: select one to find out what it does."></svg>
+  <p class="hint">Click any container to see what it does</p>
   <p id="tip" role="status" hidden></p>
 </section>
 
 <section class="control" aria-label="Release demo">
-  <ol id="steps"><li><span class="p">Pack it</span><span class="t">Build</span></li><li><span class="p">Test it</span><span class="t">Test</span></li><li><span class="p">Inspect it</span><span class="t">Scan</span></li><li><span class="p">Send it</span><span class="t">Deploy</span></li><li><span class="p">Check it</span><span class="t">Health check</span></li></ol>
+  <div class="kit"><p>Tap a tool to see what it does</p><div id="chips"></div><p id="chipsay" role="status"></p></div>
   <div class="run">
     <button class="btn" id="ship" type="button"><span class="p">Send a new version</span><span class="t">Ship a release</span></button>
     <label for="bad"><input type="checkbox" id="bad"> <span class="p">Make it a broken one</span><span class="t">Fail the health check</span></label>
-    <p id="status" role="status"><span class="p">Tap any container to find out what it does. Or work the crane: send a new version, then try a broken one.</span><span class="t">Select a container for how I use that tool. Or run the pipeline, then fail its health check.</span></p>
+    <p id="status" role="status"><span class="p">Work the crane: send a new version, then try a broken one.</span><span class="t">Run the pipeline, then fail its health check.</span></p>
   </div>
+  <ol id="steps"><li><span class="p">Pack it</span><span class="t">Build</span></li><li><span class="p">Test it</span><span class="t">Test</span></li><li><span class="p">Inspect it</span><span class="t">Scan</span></li><li><span class="p">Send it</span><span class="t">Deploy</span></li><li><span class="p">Check it</span><span class="t">Health check</span></li></ol>
+</section>
+
+<section class="brief" aria-label="Aman in brief">
+  <dl>
+    <div><dt>Now</dt><dd>Associate QA-DevOps Engineer at Cogitate Technology Solutions, since July 2025</dd></div>
+    <div><dt>Recognition</dt><dd>Performance Award, July 2026</dd></div>
+    <div><dt>Works with</dt><dd>AWS, Docker, Kubernetes, Terraform, Jenkins, GitHub Actions, Linux, Python</dd></div>
+    <div><dt>Looking for</dt><dd>DevOps, cloud and SRE roles. Based in Pune and Navi Mumbai</dd></div>
+  </dl>
+  <p class="links"><a href="#work">Go straight to my work</a><a href="#contact">Contact me</a></p>
 </section>
 
 <section class="voyage" id="voyage" aria-label="Follow one release">
@@ -118,6 +136,6 @@
 </main>
 <footer><span>Aman Maner</span><span>Pune and Navi Mumbai, India</span><a href="#home">Back to top</a></footer>
 <noscript><p style="padding:20px">Turn on JavaScript to see the voyage, mysteries and projects, or browse it at github.com/amanmaner011.</p></noscript>
-<script src="script.js?v=3"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>
