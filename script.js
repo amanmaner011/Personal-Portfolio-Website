@@ -11,17 +11,17 @@ const featured = [
     what: 'An online shop built to practise the whole DevOps path: a React frontend, a Flask API and PostgreSQL, set up to run on AWS EKS.',
     plain: 'A practice online shop, built to learn everything that happens behind a real one: setting up the computers, checking each new version automatically, sending it out and watching over it. The whole set-up is written down as code, so it can be rebuilt from scratch.',
     detail: 'Terraform modules cover the VPC, EKS, RDS and ECR for separate dev and prod environments. GitHub Actions lints, tests, builds and scans with Trivy and Bandit, then deploys with Helm. Prometheus and Grafana handle metrics and alerts.',
-    path: ['GitHub Actions', 'Trivy and Bandit', 'ECR', 'Helm', 'EKS', 'Prometheus'] },
+    path: [['Build it', 'GitHub Actions'], ['Inspect it', 'Trivy and Bandit'], ['Store it', 'ECR'], ['Set it up', 'Helm'], ['Run it', 'EKS'], ['Watch it', 'Prometheus']] },
   { name: 'Django notes app on EC2', repo: 'Docker-Project---Django-Notes-App',
     what: 'An existing notes app that I containerised and deployed on an EC2 instance with Docker Compose.',
     plain: 'A simple app for writing notes. I took an existing app, packed each part into its own box and put it online. Plenty went wrong on the way: the three mysteries above all come from this project.',
     detail: 'Builds kept failing with "no space left on device". I traced it to old image layers and build cache filling the 8 GB root volume, and fixed it with Docker pruning. The README records the setup, a diagram and each problem I solved.',
-    path: ['Browser', 'Nginx', 'Gunicorn', 'Django', 'MySQL'] },
+    path: [['You', 'Browser'], ['Receptionist', 'Nginx'], ['Messenger', 'Gunicorn'], ['The app', 'Django'], ['Filing cabinet', 'MySQL']] },
   { name: 'Expense tracker on EC2', repo: 'Docker-MultiStage-Expense-Tracker',
     what: 'A Spring Boot and MySQL app, packaged with a multi-stage Docker build and run with Docker Compose.',
     plain: 'An app for tracking what you spend. I packed it so that only what it needs to run gets shipped, like sending the cake without the kitchen. It also waits until its database is ready before opening for business.',
     detail: 'The final image carries only the Java runtime and the app, not the compiler or source. The app waits for MySQL to pass its health check before starting, a gap I had noted in the notes app project.',
-    path: ['Maven build', 'JRE image', 'Compose', 'Spring Boot', 'MySQL'] }
+    path: [['Bake it', 'Maven build'], ['Box it', 'JRE image'], ['Start in order', 'Compose'], ['The app', 'Spring Boot'], ['Filing cabinet', 'MySQL']] }
 ];
 const others = [
   ['Incident management platform', both('A control room for when things break: it collects alarms, sorts the urgent ones first and tracks each problem until it is fixed.', 'A full-stack take-home project with FastAPI, React, PostgreSQL/TimescaleDB, MongoDB and Redis. An asyncio queue applies backpressure when alerts arrive too fast.')],
@@ -41,8 +41,8 @@ const skills = {
   'Databases': ['Filing cabinets', 'Running the places where apps keep their information', 'PostgreSQL, MySQL, MongoDB, Redis']
 };
 const link = (repo, name) => repo ? `<a href="${gh}${repo}" aria-label="${name} code on GitHub">View the code</a>` : '';
-$('featured').innerHTML = featured.map(p => `<article class="project"><div><h3>${p.name}</h3>${link(p.repo, p.name)}</div><div><p class="p">${p.plain}</p><p class="t">${p.what}</p><p class="t">${p.detail}</p></div><ul class="path t" aria-label="How it fits together">${p.path.map(s => `<li>${s}</li>`).join('')}</ul></article>`).join('');
-$('others').innerHTML = others.map(([n, d, r]) => `<li><h4>${n}</h4><p>${d}</p>${link(r, n)}</li>`).join('');
+$('featured').innerHTML = featured.map(p => `<article class="project"><div><h3>${p.name}</h3>${link(p.repo, p.name)}</div><div><p class="p">${p.plain}</p><p class="t">${p.what}</p><p class="t">${p.detail}</p></div><ul class="path" aria-label="How it fits together">${p.path.map(s => `<li>${both(...s)}</li>`).join('')}</ul></article>`).join('');
+$('others').innerHTML = others.map(([n, d, r]) => `<li><h4>${n}</h4><p>${d}</p>${link(r, n) || `<a href="#contact" aria-label="Ask me about ${n}">No public code. Ask me about it</a>`}</li>`).join('');
 $('skillset').innerHTML = Object.entries(skills).map(([k, [pk, pv, v]]) => `<div><dt>${both(pk, k)}</dt><dd><span class="p">${pv}</span><span class="names">${v}</span></dd></div>`).join('');
 
 /* ---- The port ---- */

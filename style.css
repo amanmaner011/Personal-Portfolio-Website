@@ -1,4 +1,4 @@
-:root{color-scheme:light;--sun:#f4b63f;--sea:#0d3f49;--red:#d93f27;--ink:#10272c;--foam:#e4f0ee;--line:#b9cfcd}
+:root{color-scheme:light;--sun:#f4b63f;--sea:#0d3f49;--red:#c93720;--ink:#10272c;--foam:#e4f0ee;--line:#b9cfcd}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:52px}
 body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -45,13 +45,15 @@ dt{font-size:23px;margin-bottom:4px}
 .project p+p{margin-top:12px}
 .project a,#others a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .path{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:8px;overflow:hidden}
-.path li{position:relative;padding:9px 16px;color:#fff;font-weight:600;background:repeating-linear-gradient(90deg,#0000 0 10px,#0001 10px 13px),var(--sea)}
+.path li{box-shadow:inset 0 3px #ffffff40,inset 0 -5px #0003;position:relative;padding:9px 16px;color:#fff;font-weight:600;background:repeating-linear-gradient(90deg,#0000 0 10px,#0001 10px 13px),var(--sea)}
 .path li:nth-child(3n+2){background-color:#b93019}
 .path li:nth-child(3n){background-color:#2a6f97}
 .path li+li::before{content:"";position:absolute;left:-26px;top:50%;width:26px;border-top:3px solid var(--ink)}
 .more{border-top:2px solid var(--ink);padding-top:30px;font-size:34px}
 #others{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 64px;margin-top:22px}
-#others h4{margin:0;font-size:19px}
+#others h4{display:table;margin:0 0 10px;padding:10px 18px;color:#fff;font:700 22px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;background:repeating-linear-gradient(90deg,#0000 0 10px,#0001 10px 13px),var(--sea);box-shadow:inset 0 3px #ffffff40,inset 0 -5px #0003}
+#others li:nth-child(4n+2) h4,#others li:nth-child(4n+3) h4{background-color:#b93019}
+#others li:nth-child(6) h4,#others li:nth-child(5) h4{background-color:#2a6f97}
 .skills>div{display:grid;grid-template-columns:1fr 2.9fr;gap:4px 32px;padding-block:15px;border-top:1px solid var(--line);align-items:baseline}
 .skills dd{font-size:19px}
 .study{background:var(--sun);display:grid;grid-template-columns:1fr 1.25fr;gap:44px 64px}
@@ -127,3 +129,6 @@ pre{margin:14px 0 0;padding:14px 16px;overflow-x:auto;background:var(--ink);colo
 @media(max-width:720px){.hint{display:none}.kit{display:block;margin-bottom:22px}#chips{display:flex;gap:8px;overflow-x:auto;margin:8px calc(-1*max(5vw,16px)) 0;padding:4px max(5vw,16px) 8px}#chips button{flex:none;min-height:44px;padding:8px 16px;border:0;border-radius:4px;background:#1d5661;color:#fff;font:700 19px/1 "Barlow Condensed","Arial Narrow",sans-serif;cursor:pointer}#chips [aria-pressed=true]{background:var(--sun);color:var(--ink)}#chipsay:not(:empty){margin-top:6px}}
 @media(max-width:480px){.brief dl{grid-template-columns:minmax(0,1fr);gap:16px}}
 @media(min-width:901px){#port{overflow:visible;height:min(31.43vw,max(300px,100vh - 345px));height:min(31.43vw,max(300px,100svh - 345px))}.control{position:relative}}
+
+/* Space between voyage cards */
+#stops article{padding-bottom:56px}
