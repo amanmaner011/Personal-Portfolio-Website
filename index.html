@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-mode="plain">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -13,34 +13,49 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
+<script>try{if(localStorage.mode==="tech")document.documentElement.dataset.mode="tech"}catch{}</script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to content</a>
 <header class="top">
   <a class="name" href="#home">Aman Maner</a>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#voyage">Voyage</a><a href="#cases">Mysteries</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+  <div class="switch" role="group" aria-label="How should this site talk to you?"><button type="button" data-set="plain">Plain English</button><button type="button" data-set="tech">Technical</button></div>
 </header>
 
 <main>
 <section class="hero" id="home">
   <div class="intro">
-    <h1>I get releases out safely, and back again if they break.</h1>
+    <h1><span class="p">I get new software out safely, and back again if it breaks.</span><span class="t">I get releases out safely, and back again if they break.</span></h1>
     <div>
-      <p>I'm Aman Maner, a QA and DevOps engineer working with AWS, Docker, Kubernetes and CI/CD pipelines. Based in Pune and Navi Mumbai, and open to DevOps, cloud and SRE roles.</p>
-      <p class="links"><a class="btn" href="#projects">See my projects</a><a href="https://www.linkedin.com/in/aman-maner">LinkedIn</a><a href="https://github.com/amanmaner011">GitHub</a></p>
+      <p><span class="p">I'm Aman Maner. When an app on your phone updates overnight and still works in the morning, someone like me made sure of it. New to all this? Stay in plain English. Engineer? Switch to technical, top right.</span><span class="t">I'm Aman Maner, a QA and DevOps engineer working with AWS, Docker, Kubernetes and CI/CD. Based in Pune and Navi Mumbai, and open to DevOps, cloud and SRE roles. The code on this site comes from my own repos.</span></p>
+      <p class="links"><a class="btn" href="#voyage">Start the voyage</a><a href="https://www.linkedin.com/in/aman-maner">LinkedIn</a><a href="https://github.com/amanmaner011">GitHub</a></p>
     </div>
   </div>
-  <svg id="port" viewBox="0 60 1400 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A container port. A crane carries a container marked Release from the quay to a ship stacked with containers named after tools I use."></svg>
+  <svg id="port" viewBox="0 60 1400 440" preserveAspectRatio="xMidYMax slice" role="group" aria-label="A container port. Each container is a tool I use: select one to find out what it does."></svg>
+  <p id="tip" role="status" hidden></p>
 </section>
 
 <section class="control" aria-label="Release demo">
-  <ol id="steps"><li>Build</li><li>Test</li><li>Scan</li><li>Deploy</li><li>Health check</li></ol>
+  <ol id="steps"><li><span class="p">Pack it</span><span class="t">Build</span></li><li><span class="p">Test it</span><span class="t">Test</span></li><li><span class="p">Inspect it</span><span class="t">Scan</span></li><li><span class="p">Send it</span><span class="t">Deploy</span></li><li><span class="p">Check it</span><span class="t">Health check</span></li></ol>
   <div class="run">
-    <button class="btn" id="ship" type="button">Ship a release</button>
-    <label for="bad"><input type="checkbox" id="bad"> Make it a bad build</label>
-    <p id="status" role="status">Work the crane: ship a release, then try a bad one.</p>
+    <button class="btn" id="ship" type="button"><span class="p">Send a new version</span><span class="t">Ship a release</span></button>
+    <label for="bad"><input type="checkbox" id="bad"> <span class="p">Make it a broken one</span><span class="t">Fail the health check</span></label>
+    <p id="status" role="status"><span class="p">Tap any container to find out what it does. Or work the crane: send a new version, then try a broken one.</span><span class="t">Select a container for how I use that tool. Or run the pipeline, then fail its health check.</span></p>
   </div>
+</section>
+
+<section class="voyage" id="voyage" aria-label="Follow one release">
+  <div class="stage"><svg id="sail" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg></div>
+  <div id="stops"></div>
+</section>
+
+<section class="band cases" id="cases">
+  <h2><span class="p">Something is broken. Can you find out why?</span><span class="t">Three real incidents. Find the root cause.</span></h2>
+  <p class="lead"><span class="p">These three problems really happened to me while I was putting a small notes app online. Look at the clues, then choose a fix. You need no computer knowledge.</span><span class="t">All three happened while I deployed the notes app to EC2. Run the checks, then pick the fix. Terminal output is shortened for the page.</span></p>
+  <div id="tabs" role="group" aria-label="Choose a mystery"></div>
+  <div id="case"></div>
 </section>
 
 <section class="band" id="work">
@@ -49,16 +64,16 @@
     <div>
       <h3>Associate QA-DevOps Engineer</h3>
       <p>Cogitate Technology Solutions, Navi Mumbai<br>July 2025 to present</p>
-      <p>Cogitate builds software for property and casualty insurance.</p>
-      <p class="award"><b>Performance Award</b> July 2026, after leading QA on change requests and state additions for the GPC project.</p>
+      <p><span class="p">Cogitate makes the software that insurance companies run on. My job is making sure each new version works, and keeps working.</span><span class="t">Cogitate builds software for property and casualty insurance.</span></p>
+      <p class="award"><b>Performance Award</b> July 2026, after leading <span class="p">the testing that got an insurance project ready for release, and signing it off.</span><span class="t">QA on change requests and state additions for the GPC project, through to release sign-off.</span></p>
     </div>
     <dl>
-      <div><dt>Pipelines</dt><dd>Maintain Jenkins and GitHub Actions pipelines for build, test and deploy, with release checks and a rollback path.</dd></div>
-      <div><dt>Cloud</dt><dd>Deploy and support applications on AWS: EC2, S3, IAM, VPC, RDS and CloudWatch.</dd></div>
-      <div><dt>Release checks</dt><dd>Check Docker builds and Kubernetes pod health before each release, so failures show up before users see them.</dd></div>
-      <div><dt>Troubleshooting</dt><dd>Watch health and availability in CloudWatch, and trace problems through Linux logs to the root cause.</dd></div>
-      <div><dt>Automation</dt><dd>Wrote Python and Bash scripts for repetitive tasks, <strong>cutting manual effort by about 30%</strong>.</dd></div>
-      <div><dt>Access</dt><dd>Review IAM policies, security groups and network rules before release, to keep access no wider than needed.</dd></div>
+      <div><dt><span class="p">Moving new versions out</span><span class="t">Pipelines</span></dt><dd><span class="p">I look after the automatic assembly line that builds, tests and sends out new versions, and can undo a bad one quickly.</span><span class="t">Maintain Jenkins and GitHub Actions pipelines for build, test and deploy, with release checks and a rollback path.</span></dd></div>
+      <div><dt><span class="p">Running the computers</span><span class="t">Cloud</span></dt><dd><span class="p">The apps run on computers rented from Amazon. I set the apps up there and keep them healthy.</span><span class="t">Deploy and support applications on AWS: EC2, S3, IAM, VPC, RDS and CloudWatch.</span></dd></div>
+      <div><dt><span class="p">Checking before launch</span><span class="t">Release checks</span></dt><dd><span class="p">I inspect every new version before launch, so problems turn up in front of me and not in front of customers.</span><span class="t">Check Docker builds and Kubernetes pod health before each release, so failures show up before users see them.</span></dd></div>
+      <div><dt><span class="p">Finding the real cause</span><span class="t">Troubleshooting</span></dt><dd><span class="p">When something goes wrong, I follow the trail in the records until I find what actually caused it.</span><span class="t">Watch health and availability in CloudWatch, and trace problems through Linux logs to the root cause.</span></dd></div>
+      <div><dt><span class="p">Handing chores to scripts</span><span class="t">Automation</span></dt><dd><span class="p">I wrote small programs that do repetitive chores, <strong>cutting manual work by about 30%</strong>.</span><span class="t">Wrote Python and Bash scripts for repetitive tasks, <strong>cutting manual effort by about 30%</strong>.</span></dd></div>
+      <div><dt><span class="p">Holding the keys</span><span class="t">Access</span></dt><dd><span class="p">I check who can open which doors, so nobody has more access than their job needs.</span><span class="t">Review IAM policies, security groups and network rules before release, to keep access no wider than needed.</span></dd></div>
     </dl>
   </div>
 </section>
@@ -96,13 +111,13 @@
 </section>
 
 <section class="band contact" id="contact">
-  <h2>Hiring for DevOps, cloud or SRE?</h2>
-  <p>Email me or message me on LinkedIn. I'm happy to walk through any of these projects, including what went wrong.</p>
+  <h2><span class="p">Need someone to keep things running?</span><span class="t">Hiring for DevOps, cloud or SRE?</span></h2>
+  <p><span class="p">Not technical, but know a team that is? Send them this page.</span><span class="t">Email me or message me on LinkedIn.</span> I'm happy to walk through any of these projects, including what went wrong.</p>
   <p class="links"><a class="btn" href="mailto:amanmaner011@gmail.com">Email me</a><a href="mailto:amanmaner011@gmail.com">amanmaner011@gmail.com</a><a href="https://www.linkedin.com/in/aman-maner">Message me on LinkedIn</a><a href="https://github.com/amanmaner011">See my code on GitHub</a></p>
 </section>
 </main>
 <footer><span>Aman Maner</span><span>Pune and Navi Mumbai, India</span><a href="#home">Back to top</a></footer>
-<noscript><p style="padding:20px">Turn on JavaScript to see the project list, or browse it at github.com/amanmaner011.</p></noscript>
-<script src="script.js"></script>
+<noscript><p style="padding:20px">Turn on JavaScript to see the voyage, mysteries and projects, or browse it at github.com/amanmaner011.</p></noscript>
+<script src="script.js?v=3"></script>
 </body>
 </html>
