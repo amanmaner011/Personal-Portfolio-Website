@@ -47,8 +47,8 @@ $('skillset').innerHTML = Object.entries(skills).map(([k, [pk, pv, v]]) => `<div
 
 /* ---- The port ---- */
 const W = 120, H = 50;
-const box = (x, y, c, t = '', ink = '#fff') => `<g transform="translate(${x} ${y})"><path d="M0 0h${W}v${H}H0z" fill="${c}"/><path d="${[...Array(11)].map((_, i) => `M${10 + i * 10} 5v40`).join('')}" stroke="#000" stroke-opacity=".12" stroke-width="3"/><path d="M0 0h${W}v4H0z" fill="#fff" opacity=".3"/><path d="M0 42h${W}v8H0z" opacity=".18"/><text x="60" y="33" fill="${ink}">${t}</text></g>`;
-const R = '#d93f27', S = '#14596a', B = '#2a6f97', C = '#fff4dc', D = '#10272c';
+const box = (x, y, c, t = '', ink = '#fff') => `<g transform="translate(${x} ${y})"><rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="4" fill="${c}"/><path d="${[...Array(11)].map((_, i) => `M${10 + i * 10} 5v40`).join('')}" stroke="#161a3a" stroke-opacity=".09" stroke-width="2"/><path d="M4 2.500h${W - 8}" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><text x="60" y="33" fill="${ink}">${t}</text></g>`;
+const R = '#e84f35', N = '#26359c', S = '#4255c9', B = '#9dabf5', C = '#ffe4da', D = '#161a3a';
 const tools = {
   Linux: ['The basic system most of the internet runs on. It is where I spend my working day.', 'Where I read logs, check processes and disks, and trace failures to the root cause.'],
   Docker: ['Packs an app into a sealed box with everything it needs, so it runs the same anywhere.', 'Multi-stage builds, Compose stacks with health checks, and release checks at work.'],
@@ -65,23 +65,23 @@ const tools = {
   Redis: ['A notepad kept within reach, for things the app needs again in a moment.', 'Part of the data layer in my incident management platform.']
 };
 const tool = (x, y, c, t, ink) => `<g class="tool" data-tool="${t}" role="button" tabindex="0" aria-label="${t}: what does it do?">${box(x, y, c, t, ink)}<path class="ring" d="M${x + 3} ${y + 3}h${W - 6}v${H - 6}h${6 - W}z"/></g>`;
-const stack = [[680,300,B,'Linux'],[800,300,S,'Docker'],[920,300,R,'AWS'],[1040,300,C,'Python',D],
-  [680,250,C,'Git',D],[920,250,S,'Terraform'],[1040,250,B,'Helm'],[920,200,C,'Jenkins',D],[1040,200,R,'Grafana']];
-$('port').innerHTML = `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4b63f"/><stop offset="1" stop-color="#fbd98a"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2c7f8a"/><stop offset="1" stop-color="#0d3f49"/></linearGradient></defs>
-<path d="M-700 60h2800v440H-700z" fill="url(#sky)"/><circle cx="800" cy="185" r="125" fill="#fff0c2"/>
-<path d="M-700 420V350L0 340Q120 250 250 290T480 270Q620 230 760 300T1050 270Q1200 220 1400 300L2100 340V420H-700z" fill="#eda44a"/>
-<path d="M-700 420V380L0 370Q160 310 330 345T700 335T1080 340T1400 330L2100 360V420H-700z" fill="#cf8344"/>
+const stack = [[680,300,S,'Linux'],[800,300,N,'Docker'],[920,300,B,'AWS',D],[1040,300,C,'Python',D],
+  [680,250,C,'Git',D],[920,250,N,'Terraform'],[1040,250,S,'Helm'],[920,200,C,'Jenkins',D],[1040,200,B,'Grafana',D]];
+$('port').innerHTML = `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d6ddfa"/><stop offset="1" stop-color="#ffe4da"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5b6fe0"/><stop offset="1" stop-color="#26359c"/></linearGradient></defs>
+<path d="M-700 60h2800v440H-700z" fill="url(#sky)"/><circle cx="800" cy="185" r="125" fill="#fff7f3"/>
+<path d="M-700 420V350L0 340Q120 250 250 290T480 270Q620 230 760 300T1050 270Q1200 220 1400 300L2100 340V420H-700z" fill="#b7c1f3"/>
+<path d="M-700 420V380L0 370Q160 310 330 345T700 335T1080 340T1400 330L2100 360V420H-700z" fill="#98a5ec"/>
 <path d="M-700 385h2800v115H-700z" fill="url(#sea)"/>
-<path d="M660 397h120M1290 402h90M1230 418h60" stroke="#9fd0cd" stroke-width="3" opacity=".6"/>
+<path d="M660 397h120M1290 402h90M1230 418h60" stroke="#c7d0f5" stroke-width="3" opacity=".6"/>
 ${stack.map(b => tool(...b)).join('')}
-<path d="M1180 170h90v180h-90z" fill="${C}"/><path d="M1240 170h30v180h-30z" fill="#d9c49a"/><path d="M1168 158h114v14h-114z" fill="${D}"/><path d="M1190 188h70v16h-70zM1190 222h70v10h-70zM1190 250h70v10h-70z" fill="${S}"/><path d="M1210 110h34v48h-34z" fill="${R}"/><path d="M1210 122h34v10h-34z" fill="${C}"/>
-<path d="M642 350H1330L1296 452H684z" fill="${D}"/><path d="M642 350H1330L1326 362H646z" fill="#fff" opacity=".22"/><path d="M669 420H1307L1296 452H684z" fill="${R}"/>
-<path d="M600 440q50 -12 100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0H2100V500H600z" fill="#125663"/><path d="M690 470h130M960 480h190" stroke="#9fd0cd" stroke-width="3" opacity=".5"/>
-<path d="M-700 400h1340v100H-700z" fill="#7d6a55"/><path d="M-700 400h1340v12H-700z" fill="#d8c19a"/><path d="M600 412h40v88h-40z" opacity=".25"/>
-${tool(60,350,S,'Ansible')}${tool(180,350,R,'MySQL')}${tool(120,300,C,'Nginx',D)}${tool(300,350,B,'Redis')}
-<path d="M438 400V104M612 400V104" stroke="#8f2313" stroke-width="20"/><path d="M434 400V104M608 400V104" stroke="${R}" stroke-width="11"/><path d="M438 300h174M438 300L612 130" stroke="${R}" stroke-width="7"/>
-<path d="M525 100V70L330 100M525 70L940 100" fill="none" stroke="${D}" stroke-width="4"/><path d="M516 100V66h18v34z" fill="${R}"/>
-<path d="M320 96h640v20H320z" fill="${R}"/><path d="M320 110h640v6H320z" fill="#8f2313"/><path d="M340 80h84v36h-84z" fill="${D}"/><path d="M424 392h28v12h-28zM598 392h28v12h-28z" fill="${D}"/>
+<path d="M1180 170h90v180h-90z" fill="${C}"/><path d="M1240 170h30v180h-30z" fill="#f3c4b4"/><path d="M1168 158h114v14h-114z" fill="${D}"/><path d="M1190 188h70v16h-70zM1190 222h70v10h-70zM1190 250h70v10h-70z" fill="${S}"/><path d="M1210 110h34v48h-34z" fill="${N}"/><path d="M1210 122h34v10h-34z" fill="${C}"/>
+<path d="M642 350H1330L1296 452H684z" fill="${D}"/><path d="M642 350H1330L1326 362H646z" fill="#fff" opacity=".22"/><path d="M669 420H1307L1296 452H684z" fill="${N}"/>
+<path d="M600 440q50 -12 100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0H2100V500H600z" fill="#3346bd"/><path d="M690 470h130M960 480h190" stroke="#c7d0f5" stroke-width="3" opacity=".5"/>
+<path d="M-700 400h1340v100H-700z" fill="#989ecb"/><path d="M-700 400h1340v12H-700z" fill="#dfe3fa"/><path d="M600 412h40v88h-40z" opacity=".25"/>
+${tool(60,350,N,'Ansible')}${tool(180,350,S,'MySQL')}${tool(120,300,C,'Nginx',D)}${tool(300,350,B,'Redis',D)}
+<path d="M438 400V104M612 400V104" stroke="#1a2470" stroke-width="20"/><path d="M434 400V104M608 400V104" stroke="${N}" stroke-width="11"/><path d="M438 300h174M438 300L612 130" stroke="${N}" stroke-width="7"/>
+<path d="M525 100V70L330 100M525 70L940 100" fill="none" stroke="${D}" stroke-width="4"/><path d="M516 100V66h18v34z" fill="${N}"/>
+<path d="M320 96h640v20H320z" fill="${N}"/><path d="M320 110h640v6H320z" fill="#1a2470"/><path d="M340 80h84v36h-84z" fill="${D}"/><path d="M424 392h28v12h-28zM598 392h28v12h-28z" fill="${D}"/>
 <g id="load"><path d="M-28 112h56v14h-56z" fill="${D}"/><path id="cable" stroke="${D}" stroke-width="3"/><g id="cargo"><path d="M-46 -12h92v12h-92z" fill="${D}"/><g transform="translate(-60 0)">${box(0,0,R,'Release')}</g></g></g>`;
 
 const pos = { x: 700, y: 175 };
@@ -196,25 +196,25 @@ $('stops').innerHTML = stops.map(([p, t, pb, tb, c, r], i) => `<article><div cla
 
 const GAP = 900;
 const at = (i, art) => `<g transform="translate(${i * GAP} 0)">${art}</g>`;
-const quay = '<path d="M-185 560h370v80h-370z" fill="#7d6a55"/><path d="M-185 560h370v9h-370z" fill="#d8c19a"/>';
+const quay = '<path d="M-185 560h370v80h-370z" fill="#989ecb"/><path d="M-185 560h370v9h-370z" fill="#dfe3fa"/>';
 const win = (x, y, c, r, f) => [...Array(c * r)].map((_, i) => `<path d="M${x + (i % c) * 24} ${y + (i / c | 0) * 28}h13v16h-13z" fill="${f}"/>`).join('');
-const person = (x, c) => `<g transform="translate(${x} 0)"><circle cy="523" r="7" fill="#8a5a3c"/><path d="M-8 560v-20q8 -14 16 0v20z" fill="${c}"/></g>`;
+const person = (x, c) => `<g transform="translate(${x} 0)"><circle cy="523" r="7" fill="#8a5a4a"/><path d="M-8 560v-20q8 -14 16 0v20z" fill="${c}"/></g>`;
 const back = [
-  quay + `<path d="M70 350h30v110h-30z" fill="${D}"/><path d="M70 362h30v10h-30z" fill="${R}"/><path d="M-145 560V430l70-42v42l70-42v42l70-42v42h80v130z" fill="${S}"/><path d="M65 430h80v130H65z" opacity=".22"/>${win(-125, 450, 7, 1, '#ffd36b')}<path d="M-120 495h84v65h-84z" fill="${D}"/><circle cx="85" cy="325" r="13" fill="#fff" opacity=".75"/><circle cx="104" cy="298" r="20" fill="#fff" opacity=".6"/><circle cx="132" cy="264" r="27" fill="#fff" opacity=".4"/>`,
-  quay + `<path d="M-28 420h56v140h-56z" fill="${D}"/><circle cy="372" r="92" fill="${D}"/><circle cy="372" r="80" fill="${C}"/><path d="M-62 372a62 62 0 0 1 31-53.700" fill="none" stroke="${R}" stroke-width="15"/><path d="M-31 318.300a62 62 0 0 1 62 0" fill="none" stroke="#f4b63f" stroke-width="15"/><path d="M31 318.300a62 62 0 0 1 31 53.700" fill="none" stroke="${S}" stroke-width="15"/><path d="M-6 376L46 336L6 384z" fill="${D}"/><circle cy="378" r="10" fill="${D}"/><text y="422" fill="${D}">Pass</text>`,
-  `<path d="M-160 330h30v300h-30zM130 330h30v300h-30z" fill="${D}"/><path d="M-172 300h344v48h-344z" fill="${R}"/><path d="M-172 338h344v10h-344z" fill="#8f2313"/><text y="332" fill="#fff">Customs</text>`,
-  quay + `<path d="M-160 400h76v160h-76z" fill="${B}"/><path d="M-76 340h72v220h-72z" fill="${S}"/><path d="M6 380h66v180H6z" fill="${R}"/><path d="M80 430h84v130H80z" fill="${D}"/>${win(-149, 415, 3, 4, '#ffe9ad')}${win(-64, 356, 2, 6, '#ffe9ad')}${win(18, 396, 2, 5, '#ffe9ad')}${win(91, 446, 3, 3, '#ffe9ad')}`,
-  `<path d="M-150 640Q-120 545 -40 535Q60 520 150 640z" fill="#2b2f3a"/><path d="M-34 540L-20 320h40L34 540z" fill="${C}"/><path d="M4 320h16L34 540H8z" fill="#d9c49a"/><path d="M-29 465l3-46h52l3 46z" fill="${R}"/><path d="M-24 380l2-34h44l2 34z" fill="${R}"/><path d="M-32 308h64v14h-64z" fill="${D}"/><path d="M-18 270h36v38h-36z" fill="#ffe9ad"/><path d="M-26 270L0 242L26 270z" fill="${R}"/><path d="M-18 288L-560 200V330z" fill="#ffe9ad" opacity=".28"/><path d="M18 288L460 220V345z" fill="#ffe9ad" opacity=".28"/>`,
-  `<path d="M-150 640L-120 520L-85 560L-50 480L-5 580L30 640z" fill="#1c2430"/><path d="M-50 480L-5 580L30 640H-20z" fill="#303b4a"/><path d="M-10 250L-42 330H-14L-34 400L34 310H4L24 250z" fill="#f4b63f"/><path d="M-160 262a42 42 0 0 1 28-78a62 62 0 0 1 112-24a55 55 0 0 1 98 24a40 40 0 0 1 34 78z" fill="#56697a"/><path d="M-160 262a42 42 0 0 1-20-20h310a40 40 0 0 1-18 20z" fill="#3d4d5c"/>`
+  quay + `<path d="M70 350h30v110h-30z" fill="${D}"/><path d="M70 362h30v10h-30z" fill="${N}"/><path d="M-145 560V430l70-42v42l70-42v42l70-42v42h80v130z" fill="${S}"/><path d="M65 430h80v130H65z" opacity=".22"/>${win(-125, 450, 7, 1, '#ffe4da')}<path d="M-120 495h84v65h-84z" fill="${D}"/><circle cx="85" cy="325" r="13" fill="#fff" opacity=".75"/><circle cx="104" cy="298" r="20" fill="#fff" opacity=".6"/><circle cx="132" cy="264" r="27" fill="#fff" opacity=".4"/>`,
+  quay + `<path d="M-28 420h56v140h-56z" fill="${D}"/><circle cy="372" r="92" fill="${D}"/><circle cy="372" r="80" fill="${C}"/><path d="M-62 372a62 62 0 0 1 31-53.700" fill="none" stroke="${N}" stroke-width="15"/><path d="M-31 318.300a62 62 0 0 1 62 0" fill="none" stroke="#ffc2ae" stroke-width="15"/><path d="M31 318.300a62 62 0 0 1 31 53.700" fill="none" stroke="${S}" stroke-width="15"/><path d="M-6 376L46 336L6 384z" fill="${D}"/><circle cy="378" r="10" fill="${D}"/><text y="422" fill="${D}">Pass</text>`,
+  `<path d="M-160 330h30v300h-30zM130 330h30v300h-30z" fill="${D}"/><path d="M-172 300h344v48h-344z" fill="${N}"/><path d="M-172 338h344v10h-344z" fill="#1a2470"/><text y="332" fill="#fff">Customs</text>`,
+  quay + `<path d="M-160 400h76v160h-76z" fill="${B}"/><path d="M-76 340h72v220h-72z" fill="${S}"/><path d="M6 380h66v180H6z" fill="${N}"/><path d="M80 430h84v130H80z" fill="${D}"/>${win(-149, 415, 3, 4, '#ffe8d6')}${win(-64, 356, 2, 6, '#ffe8d6')}${win(18, 396, 2, 5, '#ffe8d6')}${win(91, 446, 3, 3, '#ffe8d6')}`,
+  `<path d="M-150 640Q-120 545 -40 535Q60 520 150 640z" fill="#1d2150"/><path d="M-34 540L-20 320h40L34 540z" fill="${C}"/><path d="M4 320h16L34 540H8z" fill="#f3c4b4"/><path d="M-29 465l3-46h52l3 46z" fill="${N}"/><path d="M-24 380l2-34h44l2 34z" fill="${N}"/><path d="M-32 308h64v14h-64z" fill="${D}"/><path d="M-18 270h36v38h-36z" fill="#ffe8d6"/><path d="M-26 270L0 242L26 270z" fill="${N}"/><g class="beam"><path d="M-18 288L-1500 48V403z" fill="#ffe8d6" opacity=".2"/><path d="M18 288L1500 60V478z" fill="#ffe8d6" opacity=".2"/></g>`,
+  `<path d="M-150 640L-120 520L-85 560L-50 480L-5 580L30 640z" fill="#1d2150"/><path d="M-50 480L-5 580L30 640H-20z" fill="#343b78"/><g transform="translate(0 78)"><path d="M-10 250L-42 330H-14L-34 400L34 310H4L24 250z" fill="#ffc2ae"/><path d="M-160 262a42 42 0 0 1 28-78a62 62 0 0 1 112-24a55 55 0 0 1 98 24a40 40 0 0 1 34 78z" fill="#7079b8"/><path d="M-160 262a42 42 0 0 1-20-20h310a40 40 0 0 1-18 20z" fill="#525a9c"/></g>`
 ];
 const wave = y => `M-3000 ${y}${'q30 -9 60 0t60 0'.repeat(80)}V760H-3000z`;
-$('sail').innerHTML = `<path id="sky2" d="M-900 0h2800v700H-900z"/><g id="stars" fill="#fff">${[...Array(46)].map((_, i) => `<circle cx="${(i * 197) % 1700 - 350}" cy="${150 + (i * 83) % 270}" r="${1 + i % 3 * .6}"/>`).join('')}</g><circle id="sun2" r="62" fill="#fff0c2"/>
-<g id="far" opacity=".35"><path d="M-900 640${'q110 -130 220 -40t240 -30t240 30'.repeat(9)}V700H-900z" fill="#8a4a35"/></g>
-<path d="M-900 585h2800v120H-900z" fill="#2c7f8a"/><g id="world">${back.map((b, i) => at(i, b)).join('')}${at(3, person(-150, R) + person(-118, '#f4b63f') + person(140, C) + person(112, B))}</g>
-<g id="boat"><g class="bob" style="transform-origin:0 600px"><g id="hull"><path d="M-128 552h252l-26 72h-206z" fill="${D}"/><path d="M-116 598h222l-9 26h-205z" fill="${R}"/><path d="M-114 492h38v60h-38z" fill="${C}"/><path d="M-120 484h50v9h-50z" fill="${D}"/><path d="M-106 502h24v11h-24z" fill="${S}"/><path d="M-103 462h15v22h-15z" fill="${R}"/></g><g transform="translate(-60 502)">${box(0, 0, R, 'Release')}</g></g></g>
-<g id="front">${at(2, '<path d="M-130 348h260l16 270h-292z" fill="#bff3e6" opacity=".3"/><path d="M-3 348h6v270h-6z" fill="#fff" opacity=".7"/>')}</g>
-<path id="sea2" d="${wave(612)}" fill="#125663"/><path id="sea3" d="${wave(648)}" fill="#0d3f49"/>`;
-const skies = [[246, 190, 84], [248, 205, 120], [240, 160, 98], [222, 112, 82], [22, 40, 62], [44, 62, 80]];
+$('sail').innerHTML = `<path id="sky2" d="M-900 0h2800v700H-900z"/><g id="stars" fill="#fff">${[...Array(46)].map((_, i) => `<circle cx="${(i * 197) % 1700 - 350}" cy="${150 + (i * 83) % 270}" r="${1 + i % 3 * .6}"/>`).join('')}</g><circle id="sun2" r="62" fill="#fff7f3"/>
+<g id="far" opacity=".35"><path d="M-900 560${'q130 -105 260 0t260 0'.repeat(9)}V700H-900z" fill="#4a3f9e"/></g>
+<path d="M-900 585h2800v120H-900z" fill="#5b6fe0"/><g id="world">${back.map((b, i) => at(i, b)).join('')}${at(3, person(-150, C) + person(-118, '#ffc2ae') + person(140, S) + person(112, B))}</g>
+<g id="boat"><g class="bob" style="transform-origin:0 600px"><g id="hull"><path d="M-128 552h252l-26 72h-206z" fill="${D}"/><path d="M-116 598h222l-9 26h-205z" fill="${N}"/><path d="M-114 492h38v60h-38z" fill="${C}"/><path d="M-120 484h50v9h-50z" fill="${D}"/><path d="M-106 502h24v11h-24z" fill="${S}"/><path d="M-103 462h15v22h-15z" fill="${N}"/></g><g transform="translate(-60 502)">${box(0, 0, R, 'Release')}</g></g></g>
+<g id="front">${at(2, '<path d="M-130 348h260l16 270h-292z" fill="#e6eaff" opacity=".3"/><path d="M-3 348h6v270h-6z" fill="#fff" opacity=".7"/>')}</g>
+<path id="sea2" d="${wave(612)}" fill="#3346bd"/><path id="sea3" d="${wave(648)}" fill="#26359c"/>`;
+const skies = [[214, 221, 250], [190, 208, 252], [255, 222, 210], [250, 178, 160], [27, 33, 94], [84, 92, 156]];
 let last = -1;
 const sail = () => {
   const top = $('voyage').getBoundingClientRect(), one = $('stops').firstElementChild.offsetHeight, wide = innerWidth > 900;
@@ -225,7 +225,8 @@ const sail = () => {
   const mid = wide ? 730 : 500, j = Math.min(4, Math.floor(p)), f = p - j, x = mid - p * GAP;
   $('sky2').setAttribute('fill', `rgb(${skies[j].map((c, n) => Math.round(c + (skies[j + 1][n] - c) * f)).join()})`);
   $('stars').setAttribute('opacity', clamp((p - 3.4) * 2, 0, 1) * clamp((5.1 - p) * 1.4, 0.15, 1));
-  $('sun2').setAttribute('transform', `translate(${mid + 40 - p * 30} ${250 + p * 105})`);
+  document.querySelector('.beam').setAttribute('opacity', clamp(1.3 - Math.abs(p - 4) * 2, 0, 1));
+  $('sun2').setAttribute('transform', `translate(${mid + 40 - p * 30} ${285 + p * 95})`);
   $('world').setAttribute('transform', `translate(${x} 0)`);
   $('front').setAttribute('transform', `translate(${x} 0)`);
   $('far').setAttribute('transform', `translate(${-p * 130} 0)`);
@@ -272,9 +273,9 @@ const cases = [
       [['Take a photo of the whiteboard each night', 'Add a nightly dump'], ['A good habit, and worth having too. But you still lose everything written since the last photo.', 'Do this as well. On its own, each rebuild still loses the rows since the last dump.']]] }
 ];
 const pics = [
-  ok => `<path d="M0 0h400v260H0z" fill="#f4b63f"/><path d="M0 215h400v45H0z" fill="#cf8344"/><path d="M110 40h180v175H110z" fill="${C}"/><path d="M96 28h208v24H96z" fill="${R}"/><path d="M165 95h70v120h-70z" fill="${D}"/>${ok ? '<path d="M165 95h70v120h-70z" fill="#ffe9ad"/><path d="M165 95l-34 14v120l34-14z" fill="#8f2313"/>' : `<path d="M165 95h70v120h-70z" fill="#8f2313"/><path d="M187 150v-9a13 13 0 0 1 26 0v9" fill="none" stroke="${D}" stroke-width="6"/><path d="M180 150h40v30h-40z" fill="#f4b63f"/>`}${(ok ? [200, 262, 312] : [48, 84, 320, 356]).map((x, i) => `<g transform="translate(${x} -330)">${`<circle cy="523" r="9" fill="#8a5a3c"/><path d="M-10 565v-24q10 -16 20 0v24z" fill="${[S, R, B, D][i]}"/>`}</g>`).join('')}`,
-  ok => `<path d="M0 0h400v260H0z" fill="#2a6f97"/><path d="M0 225h400v35H0z" fill="${D}"/><path d="M60 25h280v205H60z" fill="#7d4a2c"/><path d="M72 37h256v52H72zM72 100h256v52H72zM72 163h256v56H72z" fill="#4a2a18"/>${[...Array(21)].map((_, i) => { const x = 74 + (i % 7) * 36.4, y = 49 + (i / 7 | 0) * 63; return ok && i !== 15 && i !== 16 ? '' : `<path d="M${x} ${y}h34v40h-34z" fill="${i === 15 || i === 16 ? R : '#d8c19a'}"/><path d="M${x + 14} ${y}h6v40h-6z" opacity=".18"/>`; }).join('')}${ok ? '' : '<path d="M20 185h42v42H20zM340 180h46v46h-46z" fill="#d8c19a"/>'}`,
-  ok => `<path d="M0 0h400v260H0z" fill="#d97b52"/><path d="M0 215h400v45H0z" fill="#7d4a2c"/><path d="M45 35h190v130H45z" fill="${D}"/><path d="M53 43h174v114H53z" fill="#fff"/>${ok ? '' : '<path d="M75 75q40 -14 90 4M75 105q60 10 110 -6" stroke="#d5dcdc" stroke-width="7" fill="none"/><path d="M130 118l56-18 10 30-56 18z" fill="#10272c"/>'}<path d="M270 ${ok ? 95 : 175}h90v${ok ? 120 : 40}h-90z" fill="${ok ? R : '#a35d3c'}"/>${ok ? '<path d="M282 107h72v100h-72z" fill="#fff"/><path d="M290 125h54M290 143h48M290 161h54M290 179h34" stroke="#2a6f97" stroke-width="5"/>' : ''}`
+  ok => `<path d="M0 0h400v260H0z" fill="#d6ddfa"/><path d="M0 215h400v45H0z" fill="#98a5ec"/><path d="M110 40h180v175H110z" fill="${C}"/><path d="M96 28h208v24H96z" fill="${N}"/><path d="M165 95h70v120h-70z" fill="${D}"/>${ok ? '<path d="M165 95h70v120h-70z" fill="#ffe8d6"/><path d="M165 95l-34 14v120l34-14z" fill="#1a2470"/>' : `<path d="M165 95h70v120h-70z" fill="#1a2470"/><path d="M187 150v-9a13 13 0 0 1 26 0v9" fill="none" stroke="${D}" stroke-width="6"/><path d="M180 150h40v30h-40z" fill="#ffc2ae"/>`}${(ok ? [200, 262, 312] : [48, 84, 320, 356]).map((x, i) => `<g transform="translate(${x} -330)">${`<circle cy="523" r="9" fill="#8a5a4a"/><path d="M-10 565v-24q10 -16 20 0v24z" fill="${[S, N, C, D][i]}"/>`}</g>`).join('')}`,
+  ok => `<path d="M0 0h400v260H0z" fill="#4255c9"/><path d="M0 225h400v35H0z" fill="${D}"/><path d="M60 25h280v205H60z" fill="#1a2470"/><path d="M72 37h256v52H72zM72 100h256v52H72zM72 163h256v56H72z" fill="#161a3a"/>${[...Array(21)].map((_, i) => { const x = 74 + (i % 7) * 36.4, y = 49 + (i / 7 | 0) * 63; return ok && i !== 15 && i !== 16 ? '' : `<path d="M${x} ${y}h34v40h-34z" fill="${i === 15 || i === 16 ? '#ffc2ae' : '#dfe3fa'}"/><path d="M${x + 14} ${y}h6v40h-6z" opacity=".18"/>`; }).join('')}${ok ? '' : '<path d="M20 185h42v42H20zM340 180h46v46h-46z" fill="#dfe3fa"/>'}`,
+  ok => `<path d="M0 0h400v260H0z" fill="#ffd3c5"/><path d="M0 215h400v45H0z" fill="#1a2470"/><path d="M45 35h190v130H45z" fill="${D}"/><path d="M53 43h174v114H53z" fill="#fff"/>${ok ? '' : '<path d="M75 75q40 -14 90 4M75 105q60 10 110 -6" stroke="#d6ddfa" stroke-width="7" fill="none"/><path d="M130 118l56-18 10 30-56 18z" fill="#161a3a"/>'}<path d="M270 ${ok ? 95 : 175}h90v${ok ? 120 : 40}h-90z" fill="${ok ? N : '#efb5a3'}"/>${ok ? '<path d="M282 107h72v100h-72z" fill="#fff"/><path d="M290 125h54M290 143h48M290 161h54M290 179h34" stroke="#4255c9" stroke-width="5"/>' : ''}`
 ];
 const solved = new Set(); let now = 0; let seen = [new Set(), new Set(), new Set()];
 const tabs = () => { $('tabs').innerHTML = cases.map((c, i) => `<button type="button" data-case="${i}" aria-pressed="${i === now}">${both(...c.tab)}${solved.has(i) ? ' <span>(solved)</span>' : ''}</button>`).join(''); };
