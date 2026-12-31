@@ -32,23 +32,27 @@ const others = [
   ['Camouflage detection', both('Software that looks for people in video footage and keeps track of each one.', 'Uses YOLOv8 segmentation to pick out and track people in video footage.'), 'Camouflage-Detection']
 ];
 const skills = {
-  'Cloud': ['Rented computers', 'Setting up and looking after computers, storage and networks on Amazon Web Services', 'AWS: EC2, S3, IAM, VPC, RDS, CloudWatch'],
-  'Containers': ['Packing', 'Sealing apps into boxes that run the same anywhere, and managing lots of them at once', 'Docker, Kubernetes (EKS), Helm, Nginx'],
+  'Cloud': ['Rented computers', 'Setting up and looking after computers, storage and networks on Amazon Web Services', 'EC2, S3, IAM, VPC, RDS, CloudWatch'],
+  'Containers': ['Packing', 'Sealing apps into boxes that run the same anywhere, and managing lots of them at once', 'Docker, Kubernetes, EKS, Helm, Nginx'],
   'CI/CD': ['Assembly lines', 'Making new versions build, test and ship themselves', 'Jenkins, GitHub Actions, Git, GitHub'],
   'Infrastructure as code': ['Blueprints', 'Writing a whole set-up down as a recipe, so it can be rebuilt the same way each time', 'Terraform, Ansible'],
   'Monitoring': ['Keeping watch', 'Dashboards and alarms that speak up before customers do', 'CloudWatch, Prometheus, Grafana'],
-  'Linux and scripting': ['Tools and chores', 'Fixing problems on servers, and writing small programs that do the boring parts', 'Bash, Python, log review, troubleshooting'],
+  'Linux and scripting': ['Tools and chores', 'Fixing problems on servers, and writing small programs that do the boring parts', 'Bash, Python, Log review, Troubleshooting'],
   'Databases': ['Filing cabinets', 'Running the places where apps keep their information', 'PostgreSQL, MySQL, MongoDB, Redis']
 };
 const link = (repo, name) => repo ? `<a href="${gh}${repo}" aria-label="${name} code on GitHub">View the code</a>` : '';
-$('featured').innerHTML = featured.map(p => `<article class="project"><div><h3>${p.name}</h3>${link(p.repo, p.name)}</div><div><p class="p">${p.plain}</p><p class="t">${p.what}</p><p class="t">${p.detail}</p></div><ul class="path" aria-label="How it fits together">${p.path.map(s => `<li>${both(...s)}</li>`).join('')}</ul></article>`).join('');
+$('featured').innerHTML = featured.map(p => `<article class="project"><div><h3>${p.name}</h3><p class="p">${p.plain}</p><p class="t">${p.what}</p><p class="t">${p.detail}</p>${link(p.repo, p.name)}</div><ol class="path" aria-label="How it fits together">${p.path.map(s => `<li>${both(...s)}</li>`).join('')}</ol></article>`).join('');
 $('others').innerHTML = others.map(([n, d, r]) => `<li><h4>${n}</h4><p>${d}</p>${link(r, n) || `<a href="#contact" aria-label="Ask me about ${n}">No public code. Ask me about it</a>`}</li>`).join('');
 $('skillset').innerHTML = Object.entries(skills).map(([k, [pk, pv, v]]) => `<div><dt>${both(pk, k)}</dt><dd><span class="p">${pv}</span><span class="names">${v}</span></dd></div>`).join('');
 
+/* Tools I use in my job get a black label */
+const atWork = new Set(['EC2', 'S3', 'IAM', 'VPC', 'RDS', 'CloudWatch', 'Docker', 'Kubernetes', 'Jenkins', 'GitHub Actions', 'Bash', 'Python', 'Log review', 'Troubleshooting']);
+document.querySelectorAll('.names').forEach(n => { n.innerHTML = n.textContent.split(', ').map(s => `<span${atWork.has(s) ? ' class="job1"' : ''}>${s}</span>`).join(''); });
+
 /* ---- The port ---- */
 const W = 120, H = 50;
-const box = (x, y, c, t = '', ink = '#fff') => `<g transform="translate(${x} ${y})"><rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="4" fill="${c}"/><path d="${[...Array(11)].map((_, i) => `M${10 + i * 10} 5v40`).join('')}" stroke="#161a3a" stroke-opacity=".09" stroke-width="2"/><path d="M4 2.500h${W - 8}" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><text x="60" y="33" fill="${ink}">${t}</text></g>`;
-const R = '#e84f35', N = '#26359c', S = '#4255c9', B = '#9dabf5', C = '#ffe4da', D = '#161a3a';
+const box = (x, y, c, t = '', ink = '#fff') => `<g transform="translate(${x} ${y})"><rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="4" fill="${c}"/><path d="${[...Array(11)].map((_, i) => `M${10 + i * 10} 5v40`).join('')}" stroke="#0a0b0e" stroke-opacity=".09" stroke-width="2"/><path d="M4 2.500h${W - 8}" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><text x="60" y="33" fill="${ink}">${t}</text></g>`;
+const R = '#ff7a1a', N = '#3a3f4a', S = '#5a606d', B = '#a4a8b2', C = '#e6e5df', D = '#0a0b0e';
 const tools = {
   Linux: ['The basic system most of the internet runs on. It is where I spend my working day.', 'Where I read logs, check processes and disks, and trace failures to the root cause.'],
   Docker: ['Packs an app into a sealed box with everything it needs, so it runs the same anywhere.', 'Multi-stage builds, Compose stacks with health checks, and release checks at work.'],
@@ -67,22 +71,21 @@ const tools = {
 const tool = (x, y, c, t, ink) => `<g class="tool" data-tool="${t}" role="button" tabindex="0" aria-label="${t}: what does it do?">${box(x, y, c, t, ink)}<path class="ring" d="M${x + 3} ${y + 3}h${W - 6}v${H - 6}h${6 - W}z"/></g>`;
 const stack = [[680,300,S,'Linux'],[800,300,N,'Docker'],[920,300,B,'AWS',D],[1040,300,C,'Python',D],
   [680,250,C,'Git',D],[920,250,N,'Terraform'],[1040,250,S,'Helm'],[920,200,C,'Jenkins',D],[1040,200,B,'Grafana',D]];
-$('port').innerHTML = `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d6ddfa"/><stop offset="1" stop-color="#ffe4da"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5b6fe0"/><stop offset="1" stop-color="#26359c"/></linearGradient></defs>
-<path d="M-700 60h2800v440H-700z" fill="url(#sky)"/><circle cx="800" cy="185" r="125" fill="#fff7f3"/>
-<path d="M-700 420V350L0 340Q120 250 250 290T480 270Q620 230 760 300T1050 270Q1200 220 1400 300L2100 340V420H-700z" fill="#b7c1f3"/>
-<path d="M-700 420V380L0 370Q160 310 330 345T700 335T1080 340T1400 330L2100 360V420H-700z" fill="#98a5ec"/>
+$('port').innerHTML = `<defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#222732"/><stop offset="1" stop-color="#0e1014"/></linearGradient></defs>
+<path d="M-700 420V350L0 340Q120 250 250 290T480 270Q620 230 760 300T1050 270Q1200 220 1400 300L2100 340V420H-700z" fill="#38200f"/>
+<path d="M-700 420V380L0 370Q160 310 330 345T700 335T1080 340T1400 330L2100 360V420H-700z" fill="#1a130f"/>
 <path d="M-700 385h2800v115H-700z" fill="url(#sea)"/>
-<path d="M660 397h120M1290 402h90M1230 418h60" stroke="#c7d0f5" stroke-width="3" opacity=".6"/>
+<path d="M660 397h120M1290 402h90M1230 418h60" stroke="#ff8a33" stroke-width="3" opacity=".6"/>
 ${stack.map(b => tool(...b)).join('')}
-<path d="M1180 170h90v180h-90z" fill="${C}"/><path d="M1240 170h30v180h-30z" fill="#f3c4b4"/><path d="M1168 158h114v14h-114z" fill="${D}"/><path d="M1190 188h70v16h-70zM1190 222h70v10h-70zM1190 250h70v10h-70z" fill="${S}"/><path d="M1210 110h34v48h-34z" fill="${N}"/><path d="M1210 122h34v10h-34z" fill="${C}"/>
+<path d="M1180 170h90v180h-90z" fill="${C}"/><path d="M1240 170h30v180h-30z" fill="#b5b4ad"/><path d="M1168 158h114v14h-114z" fill="${D}"/><path d="M1190 188h70v16h-70zM1190 222h70v10h-70zM1190 250h70v10h-70z" fill="${S}"/><path d="M1210 110h34v48h-34z" fill="${N}"/><path d="M1210 122h34v10h-34z" fill="${C}"/>
 <path d="M642 350H1330L1296 452H684z" fill="${D}"/><path d="M642 350H1330L1326 362H646z" fill="#fff" opacity=".22"/><path d="M669 420H1307L1296 452H684z" fill="${N}"/>
-<path d="M600 440q50 -12 100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0H2100V500H600z" fill="#3346bd"/><path d="M690 470h130M960 480h190" stroke="#c7d0f5" stroke-width="3" opacity=".5"/>
-<path d="M-700 400h1340v100H-700z" fill="#989ecb"/><path d="M-700 400h1340v12H-700z" fill="#dfe3fa"/><path d="M600 412h40v88h-40z" opacity=".25"/>
+<path d="M600 440q50 -12 100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0H2100V500H600z" fill="#171a21"/><path d="M690 470h130M960 480h190" stroke="#ff8a33" stroke-width="3" opacity=".5"/>
+<path d="M-700 400h1340v100H-700z" fill="#23262d"/><path d="M-700 400h1340v12H-700z" fill="#6b717d"/><path d="M600 412h40v88h-40z" opacity=".25"/>
 ${tool(60,350,N,'Ansible')}${tool(180,350,S,'MySQL')}${tool(120,300,C,'Nginx',D)}${tool(300,350,B,'Redis',D)}
-<path d="M438 400V104M612 400V104" stroke="#1a2470" stroke-width="20"/><path d="M434 400V104M608 400V104" stroke="${N}" stroke-width="11"/><path d="M438 300h174M438 300L612 130" stroke="${N}" stroke-width="7"/>
-<path d="M525 100V70L330 100M525 70L940 100" fill="none" stroke="${D}" stroke-width="4"/><path d="M516 100V66h18v34z" fill="${N}"/>
-<path d="M320 96h640v20H320z" fill="${N}"/><path d="M320 110h640v6H320z" fill="#1a2470"/><path d="M340 80h84v36h-84z" fill="${D}"/><path d="M424 392h28v12h-28zM598 392h28v12h-28z" fill="${D}"/>
-<g id="load"><path d="M-28 112h56v14h-56z" fill="${D}"/><path id="cable" stroke="${D}" stroke-width="3"/><g id="cargo"><path d="M-46 -12h92v12h-92z" fill="${D}"/><g transform="translate(-60 0)">${box(0,0,R,'Release')}</g></g></g>`;
+<path d="M438 400V104M612 400V104" stroke="#4b515d" stroke-width="20"/><path d="M434 400V104M608 400V104" stroke="#7b818d" stroke-width="11"/><path d="M438 300h174M438 300L612 130" stroke="#7b818d" stroke-width="7"/>
+<path d="M525 100V70L330 100M525 70L940 100" fill="none" stroke="#7b818d" stroke-width="4"/><path d="M516 100V66h18v34z" fill="#7b818d"/>
+<path d="M320 96h640v20H320z" fill="#7b818d"/><path d="M320 110h640v6H320z" fill="#4b515d"/><path d="M340 80h84v36h-84z" fill="#9a9fab"/><path d="M424 392h28v12h-28zM598 392h28v12h-28z" fill="#9a9fab"/>
+<g id="load"><path d="M-28 112h56v14h-56z" fill="#9a9fab"/><path id="cable" stroke="#9a9fab" stroke-width="3"/><g id="cargo"><path d="M-46 -12h92v12h-92z" fill="#9a9fab"/><g transform="translate(-60 0)">${box(0,0,R,'Release',D)}</g></g></g>`;
 
 const pos = { x: 700, y: 175 };
 const draw = () => {
@@ -105,6 +108,28 @@ const move = (x, y, ms) => {
     requestAnimationFrame(tick);
   });
 };
+/* ---- The big name: letters swell near the pointer, and react to each release ---- */
+const letters = [...$('big').children], shape = letters.map(() => [62, 100]);
+let goal = letters.map(() => [100, 800]), going = false;
+const ease = () => {
+  going = false;
+  letters.forEach((l, i) => {
+    shape[i] = shape[i].map((v, n) => still.matches ? goal[i][n] : v + (goal[i][n] - v) * .12);
+    if (shape[i].some((v, n) => Math.abs(v - goal[i][n]) > .5)) going = true;
+    l.style.fontVariationSettings = `"wdth" ${shape[i][0].toFixed(1)},"wght" ${shape[i][1].toFixed(0)}`;
+  });
+  if (going) requestAnimationFrame(ease);
+};
+const aim = g => { goal = g; if (!going) { going = true; requestAnimationFrame(ease); } };
+const rest = () => aim(letters.map(() => [100, 800]));
+const wave1 = async () => { for (let i = 0; i < 4; i++) { aim(letters.map((_, n) => n === i ? [125, 900] : [90, 600])); await wait(170); } rest(); };
+$('home').onpointermove = e => {
+  if (e.pointerType !== 'mouse' || still.matches) return;
+  const w = innerWidth;
+  aim(letters.map((_, i) => { const t = Math.exp(-(((e.clientX / w - (i + .5) / 4) / .2) ** 2)); return [72 + 53 * t, 250 + 650 * t]; }));
+};
+$('home').onpointerleave = rest;
+rest();
 const steps = [...$('steps').children];
 const mark = (i, c) => { steps[i].className = c; };
 const say = (p, t = p) => { $('status').innerHTML = both(p, t); };
@@ -121,10 +146,10 @@ $('ship').onclick = async () => {
   await run(3, ['Loading it on board, so people can use it.', 'Deploying to the cluster.'], () => move(SHIP, 250, 800));
   mark(4, 'on'); say('Asking the new version: are you OK?', 'Polling the health endpoint.'); await wait(900);
   if (bad) {
-    mark(4, 'bad'); say('It is broken. Taking it straight back off.', 'Health check failed. Rolling back.');
+    mark(4, 'bad'); aim(letters.map(() => [70, 120])); say('It is broken. Taking it straight back off.', 'Health check failed. Rolling back.');
     await move(SHIP, UP, 700); await move(QUAY, UP, 1000); await move(QUAY, 350, 700);
-    mark(3, ''); say('Undone. Everyone is still using the old version, and hardly anyone noticed.', 'Rolled back. The previous version is still serving and the bad build is off the ship.');
-  } else { mark(4, 'ok'); say('All good. People are using the new version now.', 'Healthy. The release is live.'); }
+    rest(); mark(3, ''); say('Undone. Everyone is still using the old version, and hardly anyone noticed.', 'Rolled back. The previous version is still serving and the bad build is off the ship.');
+  } else { mark(4, 'ok'); wave1(); say('All good. People are using the new version now.', 'Healthy. The release is live.'); }
   $('ship').disabled = $('bad').disabled = false;
 };
 
@@ -153,6 +178,12 @@ const fit = () => $('port').setAttribute('preserveAspectRatio', `xMidYMax ${inne
 fit(); addEventListener('resize', () => { shut(); fit(); });
 $('port').onclick = e => { const g = e.target.closest('.tool'); if (g) open(g); };
 $('port').onkeydown = e => { const g = e.target.closest('.tool'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(g); } };
+
+/* Menu on small screens */
+const menu = on => { document.querySelector('.top').classList.toggle('open', on); $('menu').setAttribute('aria-expanded', on); };
+$('menu').onclick = () => menu($('menu').getAttribute('aria-expanded') !== 'true');
+document.addEventListener('click', e => { if (!e.target.closest('#menu') && (!e.target.closest('.top') || e.target.closest('nav a'))) menu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
 
 /* ---- Plain English or technical, keeping the reader's place ---- */
 const setMode = m => {
@@ -196,25 +227,25 @@ $('stops').innerHTML = stops.map(([p, t, pb, tb, c, r], i) => `<article><div cla
 
 const GAP = 900;
 const at = (i, art) => `<g transform="translate(${i * GAP} 0)">${art}</g>`;
-const quay = '<path d="M-185 560h370v80h-370z" fill="#989ecb"/><path d="M-185 560h370v9h-370z" fill="#dfe3fa"/>';
+const quay = '<path d="M-185 560h370v80h-370z" fill="#23262d"/><path d="M-185 560h370v9h-370z" fill="#6b717d"/>';
 const win = (x, y, c, r, f) => [...Array(c * r)].map((_, i) => `<path d="M${x + (i % c) * 24} ${y + (i / c | 0) * 28}h13v16h-13z" fill="${f}"/>`).join('');
 const person = (x, c) => `<g transform="translate(${x} 0)"><circle cy="523" r="7" fill="#8a5a4a"/><path d="M-8 560v-20q8 -14 16 0v20z" fill="${c}"/></g>`;
 const back = [
-  quay + `<path d="M70 350h30v110h-30z" fill="${D}"/><path d="M70 362h30v10h-30z" fill="${N}"/><path d="M-145 560V430l70-42v42l70-42v42l70-42v42h80v130z" fill="${S}"/><path d="M65 430h80v130H65z" opacity=".22"/>${win(-125, 450, 7, 1, '#ffe4da')}<path d="M-120 495h84v65h-84z" fill="${D}"/><circle cx="85" cy="325" r="13" fill="#fff" opacity=".75"/><circle cx="104" cy="298" r="20" fill="#fff" opacity=".6"/><circle cx="132" cy="264" r="27" fill="#fff" opacity=".4"/>`,
-  quay + `<path d="M-28 420h56v140h-56z" fill="${D}"/><circle cy="372" r="92" fill="${D}"/><circle cy="372" r="80" fill="${C}"/><path d="M-62 372a62 62 0 0 1 31-53.700" fill="none" stroke="${N}" stroke-width="15"/><path d="M-31 318.300a62 62 0 0 1 62 0" fill="none" stroke="#ffc2ae" stroke-width="15"/><path d="M31 318.300a62 62 0 0 1 31 53.700" fill="none" stroke="${S}" stroke-width="15"/><path d="M-6 376L46 336L6 384z" fill="${D}"/><circle cy="378" r="10" fill="${D}"/><text y="422" fill="${D}">Pass</text>`,
-  `<path d="M-160 330h30v300h-30zM130 330h30v300h-30z" fill="${D}"/><path d="M-172 300h344v48h-344z" fill="${N}"/><path d="M-172 338h344v10h-344z" fill="#1a2470"/><text y="332" fill="#fff">Customs</text>`,
-  quay + `<path d="M-160 400h76v160h-76z" fill="${B}"/><path d="M-76 340h72v220h-72z" fill="${S}"/><path d="M6 380h66v180H6z" fill="${N}"/><path d="M80 430h84v130H80z" fill="${D}"/>${win(-149, 415, 3, 4, '#ffe8d6')}${win(-64, 356, 2, 6, '#ffe8d6')}${win(18, 396, 2, 5, '#ffe8d6')}${win(91, 446, 3, 3, '#ffe8d6')}`,
-  `<path d="M-150 640Q-120 545 -40 535Q60 520 150 640z" fill="#1d2150"/><path d="M-34 540L-20 320h40L34 540z" fill="${C}"/><path d="M4 320h16L34 540H8z" fill="#f3c4b4"/><path d="M-29 465l3-46h52l3 46z" fill="${N}"/><path d="M-24 380l2-34h44l2 34z" fill="${N}"/><path d="M-32 308h64v14h-64z" fill="${D}"/><path d="M-18 270h36v38h-36z" fill="#ffe8d6"/><path d="M-26 270L0 242L26 270z" fill="${N}"/><g class="beam"><path d="M-18 288L-1500 48V403z" fill="#ffe8d6" opacity=".2"/><path d="M18 288L1500 60V478z" fill="#ffe8d6" opacity=".2"/></g>`,
-  `<path d="M-150 640L-120 520L-85 560L-50 480L-5 580L30 640z" fill="#1d2150"/><path d="M-50 480L-5 580L30 640H-20z" fill="#343b78"/><g transform="translate(0 78)"><path d="M-10 250L-42 330H-14L-34 400L34 310H4L24 250z" fill="#ffc2ae"/><path d="M-160 262a42 42 0 0 1 28-78a62 62 0 0 1 112-24a55 55 0 0 1 98 24a40 40 0 0 1 34 78z" fill="#7079b8"/><path d="M-160 262a42 42 0 0 1-20-20h310a40 40 0 0 1-18 20z" fill="#525a9c"/></g>`
+  quay + `<path d="M70 350h30v110h-30z" fill="${D}"/><path d="M70 362h30v10h-30z" fill="${N}"/><path d="M-145 560V430l70-42v42l70-42v42l70-42v42h80v130z" fill="${S}"/><path d="M65 430h80v130H65z" opacity=".22"/>${win(-125, 450, 7, 1, '#ffd9b0')}<path d="M-120 495h84v65h-84z" fill="${D}"/><circle cx="85" cy="325" r="13" fill="#fff" opacity=".75"/><circle cx="104" cy="298" r="20" fill="#fff" opacity=".6"/><circle cx="132" cy="264" r="27" fill="#fff" opacity=".4"/>`,
+  quay + `<path d="M-28 420h56v140h-56z" fill="${D}"/><circle cy="372" r="92" fill="${D}"/><circle cy="372" r="80" fill="${C}"/><path d="M-62 372a62 62 0 0 1 31-53.700" fill="none" stroke="${N}" stroke-width="15"/><path d="M-31 318.300a62 62 0 0 1 62 0" fill="none" stroke="#ff7a1a" stroke-width="15"/><path d="M31 318.300a62 62 0 0 1 31 53.700" fill="none" stroke="${S}" stroke-width="15"/><path d="M-6 376L46 336L6 384z" fill="${D}"/><circle cy="378" r="10" fill="${D}"/><text y="422" fill="${D}">Pass</text>`,
+  `<path d="M-160 330h30v300h-30zM130 330h30v300h-30z" fill="${D}"/><path d="M-172 300h344v48h-344z" fill="${N}"/><path d="M-172 338h344v10h-344z" fill="#1f2229"/><text y="332" fill="#fff">Customs</text>`,
+  quay + `<path d="M-160 400h76v160h-76z" fill="${B}"/><path d="M-76 340h72v220h-72z" fill="${S}"/><path d="M6 380h66v180H6z" fill="${N}"/><path d="M80 430h84v130H80z" fill="${D}"/>${win(-149, 415, 3, 4, '#ffd9b0')}${win(-64, 356, 2, 6, '#ffd9b0')}${win(18, 396, 2, 5, '#ffd9b0')}${win(91, 446, 3, 3, '#ffd9b0')}`,
+  `<path d="M-150 640Q-120 545 -40 535Q60 520 150 640z" fill="#15181e"/><path d="M-34 540L-20 320h40L34 540z" fill="${C}"/><path d="M4 320h16L34 540H8z" fill="#b5b4ad"/><path d="M-29 465l3-46h52l3 46z" fill="${N}"/><path d="M-24 380l2-34h44l2 34z" fill="${N}"/><path d="M-32 308h64v14h-64z" fill="${D}"/><path d="M-18 270h36v38h-36z" fill="#ffd9b0"/><path d="M-26 270L0 242L26 270z" fill="${N}"/><g class="beam"><path d="M-18 288L-1500 48V403z" fill="#ffd9b0" opacity=".2"/><path d="M18 288L1500 60V478z" fill="#ffd9b0" opacity=".2"/></g>`,
+  `<path d="M-150 640L-120 520L-85 560L-50 480L-5 580L30 640z" fill="#15181e"/><path d="M-50 480L-5 580L30 640H-20z" fill="#2b2f38"/><g transform="translate(0 78)"><path d="M-10 250L-42 330H-14L-34 400L34 310H4L24 250z" fill="#ff7a1a"/><path d="M-160 262a42 42 0 0 1 28-78a62 62 0 0 1 112-24a55 55 0 0 1 98 24a40 40 0 0 1 34 78z" fill="#7b818d"/><path d="M-160 262a42 42 0 0 1-20-20h310a40 40 0 0 1-18 20z" fill="#4b515d"/></g>`
 ];
 const wave = y => `M-3000 ${y}${'q30 -9 60 0t60 0'.repeat(80)}V760H-3000z`;
-$('sail').innerHTML = `<path id="sky2" d="M-900 0h2800v700H-900z"/><g id="stars" fill="#fff">${[...Array(46)].map((_, i) => `<circle cx="${(i * 197) % 1700 - 350}" cy="${150 + (i * 83) % 270}" r="${1 + i % 3 * .6}"/>`).join('')}</g><circle id="sun2" r="62" fill="#fff7f3"/>
-<g id="far" opacity=".35"><path d="M-900 560${'q130 -105 260 0t260 0'.repeat(9)}V700H-900z" fill="#4a3f9e"/></g>
-<path d="M-900 585h2800v120H-900z" fill="#5b6fe0"/><g id="world">${back.map((b, i) => at(i, b)).join('')}${at(3, person(-150, C) + person(-118, '#ffc2ae') + person(140, S) + person(112, B))}</g>
-<g id="boat"><g class="bob" style="transform-origin:0 600px"><g id="hull"><path d="M-128 552h252l-26 72h-206z" fill="${D}"/><path d="M-116 598h222l-9 26h-205z" fill="${N}"/><path d="M-114 492h38v60h-38z" fill="${C}"/><path d="M-120 484h50v9h-50z" fill="${D}"/><path d="M-106 502h24v11h-24z" fill="${S}"/><path d="M-103 462h15v22h-15z" fill="${N}"/></g><g transform="translate(-60 502)">${box(0, 0, R, 'Release')}</g></g></g>
-<g id="front">${at(2, '<path d="M-130 348h260l16 270h-292z" fill="#e6eaff" opacity=".3"/><path d="M-3 348h6v270h-6z" fill="#fff" opacity=".7"/>')}</g>
-<path id="sea2" d="${wave(612)}" fill="#3346bd"/><path id="sea3" d="${wave(648)}" fill="#26359c"/>`;
-const skies = [[214, 221, 250], [190, 208, 252], [255, 222, 210], [250, 178, 160], [27, 33, 94], [84, 92, 156]];
+$('sail').innerHTML = `<path id="sky2" d="M-900 0h2800v700H-900z"/><g id="stars" fill="#fff">${[...Array(46)].map((_, i) => `<circle cx="${(i * 197) % 1700 - 350}" cy="${150 + (i * 83) % 270}" r="${1 + i % 3 * .6}"/>`).join('')}</g><circle id="sun2" r="62" fill="#ecebe6"/>
+<g id="far" opacity=".35"><path d="M-900 560${'q130 -105 260 0t260 0'.repeat(9)}V700H-900z" fill="#0a0b0e"/></g>
+<path d="M-900 585h2800v120H-900z" fill="#222732"/><g id="world">${back.map((b, i) => at(i, b)).join('')}${at(3, person(-150, C) + person(-118, '#ff7a1a') + person(140, S) + person(112, B))}</g>
+<g id="boat"><g class="bob" style="transform-origin:0 600px"><g id="hull"><path d="M-128 552h252l-26 72h-206z" fill="${D}"/><path d="M-116 598h222l-9 26h-205z" fill="${N}"/><path d="M-114 492h38v60h-38z" fill="${C}"/><path d="M-120 484h50v9h-50z" fill="${D}"/><path d="M-106 502h24v11h-24z" fill="${S}"/><path d="M-103 462h15v22h-15z" fill="${N}"/></g><g transform="translate(-60 502)">${box(0, 0, R, 'Release', D)}</g></g></g>
+<g id="front">${at(2, '<path d="M-130 348h260l16 270h-292z" fill="#ff7a1a" opacity=".3"/><path d="M-3 348h6v270h-6z" fill="#fff" opacity=".7"/>')}</g>
+<path id="sea2" d="${wave(612)}" fill="#171a21"/><path id="sea3" d="${wave(648)}" fill="#0e1014"/>`;
+const skies = [[66, 71, 82], [84, 90, 103], [120, 88, 66], [176, 84, 26], [14, 15, 20], [70, 75, 87]];
 let last = -1;
 const sail = () => {
   const top = $('voyage').getBoundingClientRect(), one = $('stops').firstElementChild.offsetHeight, wide = innerWidth > 900;
@@ -273,9 +304,9 @@ const cases = [
       [['Take a photo of the whiteboard each night', 'Add a nightly dump'], ['A good habit, and worth having too. But you still lose everything written since the last photo.', 'Do this as well. On its own, each rebuild still loses the rows since the last dump.']]] }
 ];
 const pics = [
-  ok => `<path d="M0 0h400v260H0z" fill="#d6ddfa"/><path d="M0 215h400v45H0z" fill="#98a5ec"/><path d="M110 40h180v175H110z" fill="${C}"/><path d="M96 28h208v24H96z" fill="${N}"/><path d="M165 95h70v120h-70z" fill="${D}"/>${ok ? '<path d="M165 95h70v120h-70z" fill="#ffe8d6"/><path d="M165 95l-34 14v120l34-14z" fill="#1a2470"/>' : `<path d="M165 95h70v120h-70z" fill="#1a2470"/><path d="M187 150v-9a13 13 0 0 1 26 0v9" fill="none" stroke="${D}" stroke-width="6"/><path d="M180 150h40v30h-40z" fill="#ffc2ae"/>`}${(ok ? [200, 262, 312] : [48, 84, 320, 356]).map((x, i) => `<g transform="translate(${x} -330)">${`<circle cy="523" r="9" fill="#8a5a4a"/><path d="M-10 565v-24q10 -16 20 0v24z" fill="${[S, N, C, D][i]}"/>`}</g>`).join('')}`,
-  ok => `<path d="M0 0h400v260H0z" fill="#4255c9"/><path d="M0 225h400v35H0z" fill="${D}"/><path d="M60 25h280v205H60z" fill="#1a2470"/><path d="M72 37h256v52H72zM72 100h256v52H72zM72 163h256v56H72z" fill="#161a3a"/>${[...Array(21)].map((_, i) => { const x = 74 + (i % 7) * 36.4, y = 49 + (i / 7 | 0) * 63; return ok && i !== 15 && i !== 16 ? '' : `<path d="M${x} ${y}h34v40h-34z" fill="${i === 15 || i === 16 ? '#ffc2ae' : '#dfe3fa'}"/><path d="M${x + 14} ${y}h6v40h-6z" opacity=".18"/>`; }).join('')}${ok ? '' : '<path d="M20 185h42v42H20zM340 180h46v46h-46z" fill="#dfe3fa"/>'}`,
-  ok => `<path d="M0 0h400v260H0z" fill="#ffd3c5"/><path d="M0 215h400v45H0z" fill="#1a2470"/><path d="M45 35h190v130H45z" fill="${D}"/><path d="M53 43h174v114H53z" fill="#fff"/>${ok ? '' : '<path d="M75 75q40 -14 90 4M75 105q60 10 110 -6" stroke="#d6ddfa" stroke-width="7" fill="none"/><path d="M130 118l56-18 10 30-56 18z" fill="#161a3a"/>'}<path d="M270 ${ok ? 95 : 175}h90v${ok ? 120 : 40}h-90z" fill="${ok ? N : '#efb5a3'}"/>${ok ? '<path d="M282 107h72v100h-72z" fill="#fff"/><path d="M290 125h54M290 143h48M290 161h54M290 179h34" stroke="#4255c9" stroke-width="5"/>' : ''}`
+  ok => `<path d="M0 0h400v260H0z" fill="#3a3f4a"/><path d="M0 215h400v45H0z" fill="#1a130f"/><path d="M110 40h180v175H110z" fill="${C}"/><path d="M96 28h208v24H96z" fill="${N}"/><path d="M165 95h70v120h-70z" fill="${D}"/>${ok ? '<path d="M165 95h70v120h-70z" fill="#ffd9b0"/><path d="M165 95l-34 14v120l34-14z" fill="#1f2229"/>' : `<path d="M165 95h70v120h-70z" fill="#1f2229"/><path d="M187 150v-9a13 13 0 0 1 26 0v9" fill="none" stroke="${D}" stroke-width="6"/><path d="M180 150h40v30h-40z" fill="#ff7a1a"/>`}${(ok ? [200, 262, 312] : [48, 84, 320, 356]).map((x, i) => `<g transform="translate(${x} -330)">${`<circle cy="523" r="9" fill="#8a5a4a"/><path d="M-10 565v-24q10 -16 20 0v24z" fill="${[S, N, C, D][i]}"/>`}</g>`).join('')}`,
+  ok => `<path d="M0 0h400v260H0z" fill="#4b515d"/><path d="M0 225h400v35H0z" fill="${D}"/><path d="M60 25h280v205H60z" fill="#1f2229"/><path d="M72 37h256v52H72zM72 100h256v52H72zM72 163h256v56H72z" fill="#0a0b0e"/>${[...Array(21)].map((_, i) => { const x = 74 + (i % 7) * 36.4, y = 49 + (i / 7 | 0) * 63; return ok && i !== 15 && i !== 16 ? '' : `<path d="M${x} ${y}h34v40h-34z" fill="${i === 15 || i === 16 ? '#ff7a1a' : '#6b717d'}"/><path d="M${x + 14} ${y}h6v40h-6z" opacity=".18"/>`; }).join('')}${ok ? '' : '<path d="M20 185h42v42H20zM340 180h46v46h-46z" fill="#6b717d"/>'}`,
+  ok => `<path d="M0 0h400v260H0z" fill="#3a3f4a"/><path d="M0 215h400v45H0z" fill="#1f2229"/><path d="M45 35h190v130H45z" fill="${D}"/><path d="M53 43h174v114H53z" fill="#fff"/>${ok ? '' : '<path d="M75 75q40 -14 90 4M75 105q60 10 110 -6" stroke="#3a3f4a" stroke-width="7" fill="none"/><path d="M130 118l56-18 10 30-56 18z" fill="#0a0b0e"/>'}<path d="M270 ${ok ? 95 : 175}h90v${ok ? 120 : 40}h-90z" fill="${ok ? N : '#7b818d'}"/>${ok ? '<path d="M282 107h72v100h-72z" fill="#fff"/><path d="M290 125h54M290 143h48M290 161h54M290 179h34" stroke="#4b515d" stroke-width="5"/>' : ''}`
 ];
 const solved = new Set(); let now = 0; let seen = [new Set(), new Set(), new Set()];
 const tabs = () => { $('tabs').innerHTML = cases.map((c, i) => `<button type="button" data-case="${i}" aria-pressed="${i === now}">${both(...c.tab)}${solved.has(i) ? ' <span>(solved)</span>' : ''}</button>`).join(''); };

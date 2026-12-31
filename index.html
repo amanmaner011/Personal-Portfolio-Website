@@ -9,38 +9,36 @@
 <meta property="og:description" content="AWS deployments, CI/CD pipelines and release checks. See projects, experience and skills.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://amanmaner011.github.io/Personal-Portfolio-Website/">
-<meta property="og:image" content="https://amanmaner011.github.io/Personal-Portfolio-Website/preview.png?v=2">
+<meta property="og:image" content="https://amanmaner011.github.io/Personal-Portfolio-Website/preview.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="An illustrated container port with a crane loading a ship, under the words: I get new software out safely, and back again if it breaks.">
+<meta property="og:image:alt" content="The name Aman in giant letters behind an illustrated container port at night, where a crane loads a ship.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0a0b0e">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="style.css?v=15">
 <script>try{if(localStorage.mode==="tech")document.documentElement.dataset.mode="tech"}catch{}</script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to content</a>
 <header class="top">
   <a class="name" href="#home">Aman Maner</a>
-  <nav aria-label="Main"><a href="#voyage">Voyage</a><a href="#cases">Mysteries</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
-  <div class="switch" role="group" aria-label="How should this site talk to you?"><button type="button" data-set="plain">Plain English</button><button type="button" data-set="tech">Technical</button></div>
+  <nav aria-label="Main" id="links"><a href="#voyage">Voyage</a><a href="#cases">Mysteries</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+  <div class="switch" role="group" aria-label="How should this site talk to you?"><button type="button" data-set="plain">Plain<span class="wide">&nbsp;English</span></button><button type="button" data-set="tech">Technical</button></div>
+  <button type="button" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
 </header>
 
 <main>
 <section class="hero" id="home">
-  <div class="intro">
-    <h1><span class="p">I get new software out safely, and back again if it breaks.</span><span class="t">I get releases out safely, and back again if they break.</span></h1>
-    <div>
-      <p><span class="p">I'm Aman Maner. When an app on your phone updates overnight and still works in the morning, someone like me made sure of it. New to all this? Stay in plain English. Engineer? Switch to technical, top right.</span><span class="t">I'm Aman Maner, a QA and DevOps engineer working with AWS, Docker, Kubernetes and CI/CD. Based in Pune and Navi Mumbai, and open to DevOps, cloud and SRE roles. The code on this site comes from my own repos.</span></p>
-      <p class="links"><a class="btn" href="#voyage">Start the voyage</a><a href="https://www.linkedin.com/in/aman-maner">LinkedIn</a><a href="https://github.com/amanmaner011">GitHub</a></p>
-    </div>
-  </div>
+  <h1 id="big" aria-label="Aman Maner, DevOps engineer"><span aria-hidden="true">A</span><span aria-hidden="true">M</span><span aria-hidden="true">A</span><span aria-hidden="true">N</span></h1>
   <svg id="port" viewBox="0 60 1400 440" preserveAspectRatio="xMidYMax slice" role="group" aria-label="A container port. Each container is a tool I use: select one to find out what it does."></svg>
-  <p class="hint">Click any container to see what it does</p>
+  <div class="foot">
+    <p><span class="p">I get new software out safely, and back again if it breaks.</span><span class="t">DevOps engineer. I get releases out safely, and back again if they break.</span></p>
+    <p class="links"><a class="btn" href="#voyage">Start the voyage</a><a href="https://www.linkedin.com/in/aman-maner">LinkedIn</a><a href="https://github.com/amanmaner011">GitHub</a></p>
+  </div>
   <p id="tip" role="status" hidden></p>
 </section>
 
@@ -49,12 +47,15 @@
   <div class="run">
     <button class="btn" id="ship" type="button"><span class="p">Send a new version</span><span class="t">Ship a release</span></button>
     <label for="bad"><input type="checkbox" id="bad"> <span class="p">Make it a broken one</span><span class="t">Fail the health check</span></label>
-    <p id="status" role="status"><span class="p">Work the crane: send a new version, then try a broken one.</span><span class="t">Run the pipeline, then fail its health check.</span></p>
+    <p id="status" role="status"><span class="p">Work the crane: send a new version, then try a broken one.<span class="hint"> Or click any container to see what it does.</span></span><span class="t">Run the pipeline, then fail its health check.<span class="hint"> Or click any container to see how I use it.</span></span></p>
   </div>
   <ol id="steps"><li><span class="p">Pack it</span><span class="t">Build</span></li><li><span class="p">Test it</span><span class="t">Test</span></li><li><span class="p">Inspect it</span><span class="t">Scan</span></li><li><span class="p">Send it</span><span class="t">Deploy</span></li><li><span class="p">Check it</span><span class="t">Health check</span></li></ol>
 </section>
 
-<section class="brief" aria-label="Aman in brief">
+<section class="about" aria-label="About Aman">
+  <div class="hello"><h2>Hi, I'm Aman.</h2>
+    <p><span class="p">When an app on your phone updates overnight and still works in the morning, someone like me made sure of it. New to all this? Stay in plain English. Engineer? Switch to technical at the top.</span><span class="t">I'm a QA and DevOps engineer working with AWS, Docker, Kubernetes and CI/CD. The code on this site comes from my own repos.</span></p>
+  </div>
   <dl>
     <div><dt>Now</dt><dd>Associate QA-DevOps Engineer at Cogitate Technology Solutions, since July 2025</dd></div>
     <div><dt>Recognition</dt><dd>Performance Award, July 2026</dd></div>
@@ -76,7 +77,7 @@
   <div id="case"></div>
 </section>
 
-<section class="band" id="work">
+<section class="band light" id="work">
   <h2>Work</h2>
   <div class="job">
     <div>
@@ -103,12 +104,13 @@
   <ul id="others"></ul>
 </section>
 
-<section class="band" id="skills">
+<section class="band light" id="skills">
   <h2>Skills</h2>
+  <p class="key"><i></i> Black means I use it in my job. Grey means I use it in my own projects.</p>
   <dl class="skills" id="skillset"></dl>
 </section>
 
-<section class="band study">
+<section class="band study light">
   <div>
     <h2>Education</h2>
     <h3>B.Tech, Computer Science and Engineering (Artificial Intelligence)</h3>
@@ -129,13 +131,13 @@
 </section>
 
 <section class="band contact" id="contact">
-  <h2><span class="p">Need someone to keep things running?</span><span class="t">Hiring for DevOps, cloud or SRE?</span></h2>
-  <p><span class="p">Not technical, but know a team that is? Send them this page.</span><span class="t">Email me or message me on LinkedIn.</span> I'm happy to walk through any of these projects, including what went wrong.</p>
+  <h2>Let's talk.</h2>
+  <p><span class="p">Need someone to keep things running?</span><span class="t">Hiring for DevOps, cloud or SRE?</span> <span class="p">Not technical, but know a team that is? Send them this page.</span><span class="t">Email me or message me on LinkedIn.</span> I'm happy to walk through any of these projects, including what went wrong.</p>
   <p class="links"><a class="btn" href="mailto:amanmaner011@gmail.com">Email me</a><a href="mailto:amanmaner011@gmail.com">amanmaner011@gmail.com</a><a href="https://www.linkedin.com/in/aman-maner">Message me on LinkedIn</a><a href="https://github.com/amanmaner011">See my code on GitHub</a></p>
 </section>
 </main>
 <footer><span>Aman Maner</span><span>Pune and Navi Mumbai, India</span><a href="#home">Back to top</a></footer>
 <noscript><p style="padding:20px">Turn on JavaScript to see the voyage, mysteries and projects, or browse it at github.com/amanmaner011.</p></noscript>
-<script src="script.js?v=11"></script>
+<script src="script.js?v=15"></script>
 </body>
 </html>
