@@ -1,93 +1,58 @@
 <!DOCTYPE html>
 <html lang="en" data-mode="plain">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aman Maner, DevOps engineer</title>
-<meta name="description" content="Aman Maner is a DevOps and cloud engineer in Pune and Navi Mumbai, working with AWS, Docker, Kubernetes, Terraform, Jenkins and GitHub Actions.">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aman Maner, DevOps engineer</title><meta name="description" content="Aman Maner is a DevOps and cloud engineer in Pune and Navi Mumbai. Projects, skills and experience with AWS, Docker, Kubernetes, Jenkins and Terraform.">
 <meta property="og:title" content="Aman Maner, DevOps engineer">
-<meta property="og:description" content="I keep software running, even when it breaks. See my work and projects.">
+<meta property="og:description" content="I get new software out safely, and back again if it breaks. Work the crane, look inside my projects, and try fixing three real problems.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://amanmaner011.github.io/Personal-Portfolio-Website/">
-<meta property="og:image" content="https://amanmaner011.github.io/Personal-Portfolio-Website/preview.png?v=4">
+<meta property="og:image" content="https://amanmaner011.github.io/Personal-Portfolio-Website/preview.png?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Fine green threads that start tangled and settle into order, above the name Aman Maner.">
+<meta property="og:image:alt" content="A container port at night. A crane loads a ship with containers named after tools such as Docker, AWS and Jenkins.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#e9eee6">
-<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&display=swap">
-<link rel="stylesheet" href="style.css?v=20">
-<script>document.documentElement.classList.add("js");try{if(localStorage.mode==="tech")document.documentElement.dataset.mode="tech"}catch{}</script>
+<meta name="theme-color" content="#16264d">
+<link rel="canonical" href="https://amanmaner011.github.io/Personal-Portfolio-Website/">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css?v=21">
+<script>try{if(localStorage.mode==="tech")document.documentElement.dataset.mode="tech"}catch{}</script>
 </head>
-<body>
-<a class="skip" href="#about">Skip to content</a>
-<canvas id="threads" aria-hidden="true"></canvas>
-<header>
-  <a class="name" href="#home">Aman Maner</a>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
-  <div class="switch" role="group" aria-label="How should this site talk to you?"><button type="button" data-set="plain">Plain</button><button type="button" data-set="tech">Technical</button></div>
-</header>
-
+<body data-sky="night">
+<a class="skip" href="#work">Skip to my work</a>
+<div class="dock" id="dock"><div class="pad"><a class="name" href="#top">Aman Maner</a><nav aria-label="Sections"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#fix">Fix it</a><a href="#skills">Skills</a><a href="#study">Education</a><a href="#contact">Contact</a></nav><div data-switch></div></div></div>
+<div class="first">
+<div class="hero" id="top">
+<header class="pad"><a class="name" href="#top">Aman Maner</a><nav aria-label="Main"><a href="#work">Work</a><a href="#projects">Projects</a><a href="#fix">Fix it</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav><div data-switch></div></header>
+<div class="intro pad"><h1><span class="p">I get new software out safely, and back again if it breaks.</span><span class="t">I get releases out safely, and back again if they break.</span></h1><div class="times" role="group" aria-label="Time of day"><button type="button" data-t="morning">Morning</button><button type="button" data-t="sunset">Sunset</button><button type="button" data-t="night">Night</button></div></div>
+<div id="sea"><svg id="port" viewBox="30 56 1450 444" preserveAspectRatio="xMidYMax meet" role="group" aria-label="A container port. Each container is a tool I use: choose one to find out what it does."></svg></div>
+<p class="hint"><i>Point at a container to see what it does</i><span class="sm">Swipe along the port, and tap a container</span></p>
+<div id="tip" role="status" hidden></div>
+</div>
+<section class="control pad" aria-label="Release demo"><div class="run"><button class="btn" id="ship" type="button"><span class="p">Send a new version</span><span class="t">Ship a release</span></button><label><input type="checkbox" id="bad"><span class="p">Make it a broken one</span><span class="t">Make it a bad build</span></label><p id="status" role="status">Work the crane, then try a broken one.</p><p id="live"></p></div>
+<ol id="steps"><li><span class="p">Pack it</span><span class="t">Build</span></li><li><span class="p">Test it</span><span class="t">Test</span></li><li><span class="p">Inspect it</span><span class="t">Scan</span></li><li><span class="p">Send it</span><span class="t">Deploy</span></li><li><span class="p">Check it</span><span class="t">Health check</span></li></ol></section>
+</div>
 <main>
-<section class="hero" id="home">
-  <div class="try"><p id="said" role="status">Touch the threads, or</p><button type="button" id="break">Break it</button></div>
-  <h1><span class="rise"><span>Aman Maner</span></span></h1>
-  <p class="line"><span class="p">I keep software running, even when it breaks.</span><span class="t">DevOps engineer. AWS, Docker, Kubernetes, CI/CD.</span></p>
-</section>
+<noscript><p class="band pad">This page needs JavaScript. You can also find me on <a href="https://github.com/amanmaner011">GitHub</a> and <a href="https://www.linkedin.com/in/aman-maner">LinkedIn</a>.</p></noscript>
+<section class="band pad" id="work"><p class="lead" id="about"></p><h2>Work</h2><div class="job"><div><h3 id="jt"></h3><p id="jw"></p><p class="award" id="ja"></p></div><ul id="jl"></ul></div></section>
 
-<section class="sheet" id="about">
-  <p class="read"><span class="p">When an app on your phone updates overnight and still works in the morning, someone like me made sure of it. I test each new version, send it out, and bring the old one back fast if anything goes wrong.</span><span class="t">I'm a QA and DevOps engineer. I run Jenkins and GitHub Actions pipelines, deploy to AWS, check Docker builds and pod health before each release, and keep a rollback path ready.</span></p>
-</section>
+<section class="band pad" id="projects"><h2>Projects</h2><p><span class="p">Open a folder to read about a project and see some of its real code.</span><span class="t">Each folder has a summary and short extracts from the repo.</span></p>
+<div class="ide" id="ide"><div class="ttl"><span>aman-maner</span><button type="button" id="fl" aria-expanded="true" aria-controls="tree">Hide folders</button></div><nav class="tree" id="tree" aria-label="Project folders"></nav><div class="ed"><div class="tabs" id="tb" role="tablist" aria-label="Files in this project"></div><p class="crumb" id="cb"></p><div id="doc" role="tabpanel" tabindex="0"></div></div><div class="stat" id="st"></div></div></section>
 
-<section class="sheet" id="work">
-  <h2>Work</h2>
-  <div class="job">
-    <div>
-      <h3>Associate QA-DevOps Engineer</h3>
-      <p>Cogitate Technology Solutions, Navi Mumbai<br>July 2025 to present</p>
-      <p class="award">Performance Award, July 2026</p>
-    </div>
-    <ul>
-      <li><span class="p">I look after the automatic line that builds, tests and sends out new versions.</span><span class="t">Maintain Jenkins and GitHub Actions pipelines for build, test and deploy, with rollback.</span></li>
-      <li><span class="p">I run the apps on computers rented from Amazon, and keep them healthy.</span><span class="t">Deploy and support apps on AWS: EC2, S3, IAM, VPC, RDS and CloudWatch.</span></li>
-      <li><span class="p">I find problems before customers do, and trace them to the real cause.</span><span class="t">Check releases before they ship, and trace failures through Linux logs to the root cause.</span></li>
-      <li><span class="p">I hand boring chores to small programs, which cut manual work by about 30%.</span><span class="t">Automate repetitive tasks in Python and Bash, cutting manual effort by about 30%.</span></li>
-    </ul>
-  </div>
-</section>
+<section class="band pad" id="fix"><h2><span class="p">Could you do my job?</span><span class="t">Find the root cause</span></h2><p><span class="p">These three problems really happened while I was putting a small notes app online. Look for clues, then choose a fix. You need no computer knowledge.</span><span class="t">All three happened while I deployed the notes app to EC2. Run the checks, then pick the fix. Terminal output is shortened.</span></p><div id="tabs" role="group" aria-label="Choose a problem"></div><div id="case"></div></section>
 
-<section class="sheet" id="projects">
-  <h2>Projects</h2>
-  <div id="featured"></div>
-  <ul id="others"></ul>
-</section>
+<section class="band pad" id="skills"><h2>Skills</h2><p>Choose any tool to see what it's for.</p><ul class="sk" id="sk"></ul></section>
 
-<section class="sheet" id="fix">
-  <h2><span class="p">Could you do my job?</span><span class="t">Find the root cause</span></h2>
-  <div id="quiz"></div>
-</section>
+<section class="band pad" id="study"><h2>Education and career</h2><div class="deg"><h3>B.Tech, Computer Science and Engineering (Artificial Intelligence)</h3><p>Pimpri Chinchwad Education Trust (PCET's) Nutan College of Engineering and Research, Pune</p><p class="cg">CGPA 7.5</p></div>
+<ol class="route"><li><h3>December 2021</h3><p>Started the degree</p></li><li><h3>June 2025</h3><p>Graduated</p></li><li><h3>July 2025</h3><p>Joined Cogitate as Associate QA-DevOps Engineer</p></li><li><h3>July 2026</h3><p>Performance Award</p><svg viewBox="0 0 108 60" aria-hidden="true"><path d="M2 34h104l-10 24H14z" fill="#10272c"/><path d="M11 50h87l-3 8H14z" fill="#c93522"/><path d="M14 18h24v16H14z" fill="#c93522"/><path d="M39 18h24v16H39z" fill="#f4b63f"/><path d="M26 2h24v15H26z" fill="#2a6f97"/><path d="M76 6h18v28H76z" fill="#fff"/><path d="M79 11h12v5H79z" fill="#14596a"/></svg></li><li><h3>Next</h3><p>Switching full time to DevOps, cloud, SRE and DevSecOps</p></li></ol></section>
 
-<section class="sheet" id="skills">
-  <h2>Skills</h2>
-  <div class="pair">
-    <div><h3>In my job</h3><p>AWS, Docker, Kubernetes, Jenkins, GitHub Actions, CloudWatch, Linux, Python, Bash</p></div>
-    <div><h3>In my own projects</h3><p>Terraform, Ansible, Helm, EKS, Prometheus, Grafana, Nginx, PostgreSQL, MySQL, MongoDB, Redis</p></div>
-    <div><h3>Education</h3><p>B.Tech, Computer Science and Engineering (Artificial Intelligence)</p><small>PCET's Nutan College of Engineering and Research, Talegaon, Pune. 2021 to 2025, CGPA 7.5</small></div>
-    <div><h3>Courses and certifications</h3><p>CNSP, Google Cybersecurity Professional, DevOps Zero to Hero</p><small>Also Python for cybersecurity, and CompTIA Linux+ and Network+ courses. AWS Cloud Practitioner and AI Practitioner in progress.</small></div>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <h2>Let's talk</h2>
-  <p><span class="p">Need someone to keep things running?</span><span class="t">Hiring for DevOps, cloud or SRE?</span> I'm in Pune and Navi Mumbai.</p>
-  <p class="links"><a class="btn" href="mailto:amanmaner011@gmail.com">amanmaner011@gmail.com</a><a href="https://www.linkedin.com/in/aman-maner">LinkedIn</a><a href="https://github.com/amanmaner011">GitHub</a></p>
-</section>
+<section class="band pad" id="courses"><h2>Courses and certifications</h2><div class="cs" id="cs"></div></section>
 </main>
-<noscript><p style="padding:20px">Turn on JavaScript to see the projects, or browse them at github.com/amanmaner011.</p></noscript>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous"></script>
-<script src="script.js?v=20"></script>
+<footer class="foot" id="contact"><div class="fg pad"><div><h2>Let's talk</h2><p id="hire"></p><div class="ml"><a class="btn" id="ml"></a><button type="button" id="cp">Copy email</button></div></div><nav aria-label="Footer"><h3>Explore</h3><ul><li><a href="#work">Work</a></li><li><a href="#projects">Projects</a></li><li><a href="#fix">Could you do my job?</a></li><li><a href="#skills">Skills</a></li><li><a href="#study">Education</a></li><li><a href="#courses">Courses</a></li></ul></nav><div><h3>Elsewhere</h3><ul><li><a id="li">LinkedIn</a></li><li><a id="gh">GitHub</a></li></ul></div></div>
+<div class="hb off" id="hb" aria-hidden="true"><div class="orb"></div><div class="big">Aman Maner</div><div class="wv a"></div><div id="sh"></div><div class="wv b"></div></div>
+<div class="fb pad"><button type="button" id="ad">Send another ship</button><span id="ct" role="status"></span><a href="#top">Back to top</a></div></footer>
+<script src="script.js?v=21"></script>
 </body>
 </html>
