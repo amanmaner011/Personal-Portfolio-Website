@@ -210,7 +210,7 @@ const view = () => {
   document.querySelectorAll('#tree .pj').forEach(b => { const on = b.dataset.k === cur; if (on) { b.setAttribute('aria-expanded', true); if (innerWidth <= 900) b.classList.add('cur'); b.nextElementSibling.children[at].firstChild.classList.add('cur'); } });
 };
 const fold = on => { $('ide').classList.toggle('shut', on); $('fl').textContent = on ? 'Show folders' : 'Hide folders'; $('fl').setAttribute('aria-expanded', !on); };
-$('fl').onclick = () => fold(!$('ide').classList.contains('shut'));
+$('fl').onclick = () => { const open = $('ide').classList.contains('shut'); fold(!open); if (open) { $('tree').querySelector('.pj.cur').focus({ preventScroll: true }); $('ide').scrollIntoView(); } };
 $('tree').onclick = e => {
   const b = e.target.closest('button'); if (!b) return; const { k, f } = b.dataset, small = innerWidth <= 900;
   if (f === undefined && !small && k === cur) { b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true'); return; }
@@ -326,7 +326,14 @@ A.start(); follow();
 
 /* ---- Menu that stays in reach once the first screen has gone ---- */
 const dock = $('dock'), secs = [...dock.querySelectorAll('nav a')].map(a => [a, document.querySelector(a.hash)]);
-const where = () => { const on = document.querySelector('.first').getBoundingClientRect().bottom < 60; dock.classList.toggle('on', on); dock.inert = !on; let now = null; secs.forEach(([a, s]) => { if (s.getBoundingClientRect().top < innerHeight * .4) now = a; }); if (scrollY + innerHeight > document.documentElement.scrollHeight - 80) now = secs.at(-1)[0]; secs.forEach(([a]) => a === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
+const where = () => { const on = document.querySelector('.first').getBoundingClientRect().bottom < 60; dock.classList.toggle('on', on); dock.inert = !on; dock.classList.toggle('end', $('contact').getBoundingClientRect().top < innerHeight); let now = null; secs.forEach(([a, s]) => { if (s.getBoundingClientRect().top < innerHeight * .4) now = a; }); if (scrollY + innerHeight > document.documentElement.scrollHeight - 80) now = secs.at(-1)[0]; secs.forEach(([a]) => a === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
 addEventListener('scroll', where, { passive: true }); where();
+
+/* ---- No star sits behind words: hide the ones that would ---- */
+const clearSky = () => {
+  const boxes = [...document.querySelectorAll('header .name,header nav a,header .sw,h1,.who,.times button')].flatMap(e => { const r = document.createRange(); r.selectNodeContents(e); return [...r.getClientRects()]; });
+  document.querySelectorAll('#port .nt circle').forEach(c => { const s = c.getBoundingClientRect(); c.style.display = ''; const q = s.width ? s : c.getBoundingClientRect(); c.style.display = boxes.some(b => q.right > b.left - 8 && q.left < b.right + 8 && q.bottom > b.top - 4 && q.top < b.bottom + 4) ? 'none' : ''; });
+};
+clearSky(); document.fonts.ready.then(clearSky); addEventListener('resize', clearSky); document.addEventListener('click', e => { if (e.target.closest('[data-set]')) clearSky(); });
 if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
