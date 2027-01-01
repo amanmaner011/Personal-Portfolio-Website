@@ -6,12 +6,11 @@ const A = (() => {
     both, gh,
     linkedin: 'https://www.linkedin.com/in/aman-maner', github: 'https://github.com/amanmaner011',
     about: both('When an app on your phone updates overnight and still works in the morning, someone like me made sure of it. I test each new version, send it out, and bring the old one back fast if anything goes wrong.', 'I\'m a QA and DevOps engineer. I run Jenkins and GitHub Actions pipelines, deploy to AWS, check Docker builds and pod health before each release, and keep a rollback path ready.'),
-    job: { title: 'Associate QA-DevOps Engineer', at: 'Cogitate Technology Solutions, Navi Mumbai', when: 'July 2025 to present', award: 'Performance Award, July 2026' },
+    job: { title: 'Associate QA-DevOps Engineer', at: 'Cogitate Technology Solutions, Navi Mumbai', when: 'July 2025 to present', proud: [['Performance Award', 'July 2026'], ['About 30% less manual work', both('I handed the repetitive jobs to small programs.', 'Repetitive tasks automated in Python and Bash.')]] },
     work: [
       ['Sending out updates', 'Pipelines', 'I look after the automatic line that builds, tests and sends out new versions.', 'Maintain Jenkins and GitHub Actions pipelines for build, test and deploy, with rollback.'],
       ['Keeping apps healthy', 'Cloud', 'I run the apps on computers rented from Amazon, and keep them healthy.', 'Deploy and support apps on AWS: EC2, S3, IAM, VPC, RDS and CloudWatch.'],
-      ['Finding problems early', 'Troubleshooting', 'I find problems before customers do, and trace them to the real cause.', 'Check releases before they ship, and trace failures through Linux logs to the root cause.'],
-      ['Saving time', 'Automation', 'I hand boring chores to small programs, which cut manual work by about 30%.', 'Automate repetitive tasks in Python and Bash, cutting manual effort by about 30%.']
+      ['Finding problems early', 'Troubleshooting', 'I find problems before customers do, and trace them to the real cause.', 'Check releases before they ship, and trace failures through Linux logs to the root cause.']
     ].map(([kp, kt, p, t]) => ({ k: both(kp, kt), d: both(p, t) })),
     featured: [
       ['CloudMart', 'cloudmart-devops', 'A practice online shop, built to learn what happens behind a real one. The whole set-up is written down as code, so it can be rebuilt from scratch.', 'A React, Flask and PostgreSQL shop, set up to run on EKS. Terraform covers separate dev and prod environments. GitHub Actions tests, scans with Trivy and Bandit, then deploys with Helm.', 'Terraform, EKS, Helm, GitHub Actions, Trivy, Prometheus, Grafana'],
@@ -52,7 +51,7 @@ const code = c => `<pre tabindex="0"><code>${esc(c)}</code></pre>`;
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const R = '#d93f27', S = '#14596a', B = '#2a6f97', C = '#fff4dc', D = '#10272c';
 
-$('about').innerHTML = A.about; $('jt').textContent = A.job.title; $('jw').innerHTML = `${A.job.at}<br>${A.job.when}`; $('ja').textContent = A.job.award;
+$('about').innerHTML = A.about; $('jt').textContent = A.job.title; $('jw').innerHTML = `${A.job.at}<br>${A.job.when}`; $('ja').innerHTML = A.job.proud.map(([b, s]) => `<li><b>${b}</b><span>${s}</span></li>`).join('');
 $('jl').innerHTML = A.work.map(w => `<li><h3>${w.k}</h3><p>${w.d}</p></li>`).join('');
 
 /* ---- Time of day ---- */
