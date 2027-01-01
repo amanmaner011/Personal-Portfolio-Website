@@ -17,7 +17,7 @@
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="style.css?v=24">
 <script>try{if(localStorage.mode==="tech")document.documentElement.dataset.mode="tech"}catch{}</script>
 </head>
 <body data-sky="night">
@@ -35,8 +35,8 @@
 <ol id="steps"><li><span class="p">Pack it</span><span class="t">Build</span></li><li><span class="p">Test it</span><span class="t">Test</span></li><li><span class="p">Inspect it</span><span class="t">Scan</span></li><li><span class="p">Send it</span><span class="t">Deploy</span></li><li><span class="p">Check it</span><span class="t">Health check</span></li></ol></section>
 </div>
 <main>
-<noscript><p class="band pad">This page needs JavaScript. You can also find me on <a href="https://github.com/amanmaner011">GitHub</a> and <a href="https://www.linkedin.com/in/aman-maner">LinkedIn</a>.</p></noscript>
-<section class="band pad" id="work"><p class="lead" id="about"></p><h2>Work</h2><div class="job"><div class="post"><h3 id="jt"></h3><p id="jw"></p></div><ul class="cargo" id="ja"></ul></div><ul class="duty" id="jl"></ul></section>
+<noscript><p class="band pad">This page needs JavaScript. You can also find me on <a href="https://github.com/amanmaner011" target="_blank" rel="noopener">GitHub</a> and <a href="https://www.linkedin.com/in/aman-maner" target="_blank" rel="noopener">LinkedIn</a>.</p></noscript>
+<section class="band pad" id="work"><p class="lead" id="about"></p><h2>Work</h2><div class="job"><div class="post"><h3 id="jt"></h3><p id="jw"></p></div><p class="tag" id="ja"></p></div><ul class="duty" id="jl"></ul></section>
 
 <section class="band pad" id="projects"><h2>Projects</h2><p><span class="p">Open a folder to read about a project and see some of its real code.</span><span class="t">Each folder has a summary and short extracts from the repo.</span></p>
 <div class="ide" id="ide"><div class="ttl"><span>aman-maner</span><button type="button" id="fl" aria-expanded="true" aria-controls="tree">Hide folders</button></div><nav class="tree" id="tree" aria-label="Project folders"></nav><div class="ed"><div class="tabs" id="tb" role="tablist" aria-label="Files in this project"></div><p class="crumb" id="cb"></p><div id="doc" role="tabpanel" tabindex="0"></div></div><div class="stat" id="st"></div></div></section>
@@ -50,9 +50,13 @@
 
 <section class="band pad" id="courses"><h2>Courses and certifications</h2><div class="cs" id="cs"></div></section>
 </main>
-<footer class="foot" id="contact"><div class="fg pad"><div><h2>Let's talk</h2><p id="hire"></p><div class="ml"><a class="btn" id="ml"></a><button type="button" id="cp">Copy email</button></div></div><nav aria-label="Footer"><h3>Explore</h3><ul><li><a href="#work">Work</a></li><li><a href="#projects">Projects</a></li><li><a href="#fix">Could you do my job?</a></li><li><a href="#skills">Skills</a></li><li><a href="#study">Education</a></li><li><a href="#courses">Courses</a></li></ul></nav><div><h3>Elsewhere</h3><ul><li><a id="li">LinkedIn</a></li><li><a id="gh">GitHub</a></li></ul></div></div>
+<footer class="foot" id="contact"><div class="fg pad"><div><h2>Let's talk</h2><p id="hire"></p><div class="ml"><a id="ml" target="_blank" rel="noopener"></a><button type="button" id="cp">Copy email</button></div><div class="me"><a id="li" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.2 0H1.800C.8 0 0 .8 0 1.700v20.600c0 .9.8 1.700 1.800 1.700h20.400c1 0 1.800-.8 1.800-1.700V1.700C24 .8 23.200 0 22.200 0zM7.100 20.500H3.600V9h3.500zM5.300 7.400a2.100 2.100 0 1 1 0-4.100 2.100 2.100 0 0 1 0 4.100zM20.500 20.500h-3.600v-5.600c0-1.300 0-3-1.900-3s-2.100 1.400-2.100 2.900v5.700H9.400V9h3.400v1.600c.5-.9 1.600-1.900 3.400-1.900 3.600 0 4.300 2.400 4.300 5.500z"/></svg>LinkedIn</a><a id="gh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.630 0-12 5.373-12 12 0 5.303 3.438 9.800 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.040-.015-2.040-3.338.724-4.042-1.610-4.042-1.610C4.422 18.070 3.633 17.700 3.633 17.700c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.070 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.930 0-1.310.465-2.380 1.235-3.220-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.300 1.230.96-.267 1.980-.399 3-.405 1.020.006 2.040.138 3 .405 2.280-1.552 3.285-1.230 3.285-1.230.645 1.653.24 2.873.12 3.176.765.840 1.230 1.910 1.230 3.220 0 4.610-2.805 5.625-5.475 5.920.42.360.81 1.096.81 2.220 0 1.606-.015 2.896-.015 3.286 0 .315.210.690.825.570C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a></div></div>
+<form id="note"><label for="nn">Your name</label><input id="nn" autocomplete="name"><label for="nm">Your message</label><textarea id="nm" rows="5" required></textarea><button class="btn" type="submit">Create email draft</button><p class="hp" id="ns" role="status">Opens in your email app. You send it from there.</p></form>
+<nav aria-label="Footer"><ul><li><a href="#work">Work</a></li><li><a href="#projects">Projects</a></li><li><a href="#fix">Could you do my job?</a></li><li><a href="#skills">Skills</a></li><li><a href="#study">Education</a></li><li><a href="#courses">Courses</a></li></ul></nav></div>
 <div class="hb off" id="hb" aria-hidden="true"><div class="orb"></div><div class="big">Aman Maner</div><div class="wv a"></div><div id="sh"></div><div class="wv b"></div></div>
 <div class="fb pad"><button type="button" id="ad">Send another ship</button><span id="ct" role="status"></span><a href="#top">Back to top</a></div></footer>
-<script src="script.js?v=24"></script>
+<button type="button" class="askb" id="askb" aria-expanded="false" aria-controls="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H11l-5 4v-4H4z" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/></svg><span>Ask<i> about</i> me</span></button>
+<section class="ask" id="ask" role="dialog" aria-labelledby="askh" hidden><div class="ah"><h2 id="askh">Ask about my work</h2><button type="button" id="askx">Close</button></div><div class="al" id="al" role="log" aria-live="polite" tabindex="0"></div><form id="af"><label class="vh" for="aq">Your question</label><input id="aq" autocomplete="off" maxlength="200" placeholder="Have you used Docker?"><button class="btn" type="submit">Ask</button></form><p class="hp">Answers are written by me, and your questions stay on this page.</p></section>
+<script src="script.js?v=25"></script>
 </body>
 </html>

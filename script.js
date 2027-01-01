@@ -6,7 +6,7 @@ const A = (() => {
     both, gh,
     linkedin: 'https://www.linkedin.com/in/aman-maner', github: 'https://github.com/amanmaner011',
     about: both('When an app on your phone updates overnight and still works in the morning, someone like me made sure of it. I test each new version, send it out, and bring the old one back fast if anything goes wrong.', 'I\'m a QA and DevOps engineer. I run Jenkins and GitHub Actions pipelines, deploy to AWS, check Docker builds and pod health before each release, and keep a rollback path ready.'),
-    job: { title: 'Associate QA-DevOps Engineer', at: 'Cogitate Technology Solutions, Navi Mumbai', when: 'July 2025 to present', proud: [['Performance Award', 'July 2026'], ['About 30% less manual work', both('I handed the repetitive jobs to small programs.', 'Repetitive tasks automated in Python and Bash.')]] },
+    job: { title: 'Associate QA-DevOps Engineer', at: 'Cogitate Technology Solutions, Navi Mumbai', when: 'July 2025 to present', award: ['Performance Award', 'July 2026'] },
     work: [
       ['Sending out updates', 'Pipelines', 'I look after the automatic line that builds, tests and sends out new versions.', 'Maintain Jenkins and GitHub Actions pipelines for build, test and deploy, with rollback.'],
       ['Keeping apps healthy', 'Cloud', 'I put the apps on computers rented from Amazon and look after them there.', 'Deploy and support apps on AWS: EC2, S3, IAM, VPC, RDS and CloudWatch.'],
@@ -27,7 +27,7 @@ const A = (() => {
     ].map(([n, p, t, r]) => ({ n, url: r && gh + r, d: both(p, t) })),
     hire: both('If you need someone to look after your software, send me an email.', 'Email me about DevOps, cloud or SRE roles.') + ' I\'m in Pune and Navi Mumbai.'
   };
-  data.code = p => p.url ? `<a class="code" href="${p.url}" aria-label="${p.n} code on GitHub">View the code</a>` : '';
+  data.code = p => p.url ? `<a class="code" href="${p.url}" target="_blank" rel="noopener" aria-label="${p.n} code on GitHub">View the code</a>` : '';
   /* The email is put together here so there is one place to change it */
   data.mail = 'amanmaner011@gmail.com';
   const root = document.documentElement;
@@ -51,7 +51,7 @@ const code = c => `<pre tabindex="0"><code>${esc(c)}</code></pre>`;
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const R = '#d93f27', S = '#14596a', B = '#2a6f97', C = '#fff4dc', D = '#10272c';
 
-$('about').innerHTML = A.about; $('jt').textContent = A.job.title; $('jw').innerHTML = `${A.job.at}<br>${A.job.when}`; $('ja').innerHTML = A.job.proud.map(([b, s]) => `<li><b>${b}</b><span>${s}</span></li>`).join('');
+$('about').innerHTML = A.about; $('jt').textContent = A.job.title; $('jw').innerHTML = `${A.job.at}<br>${A.job.when}`; $('ja').innerHTML = `<b>${A.job.award[0]}</b><span>${A.job.award[1]}</span>`;
 $('jl').innerHTML = A.work.map(w => `<li><h3>${w.k}</h3><p>${w.d}</p></li>`).join('');
 
 /* ---- Time of day ---- */
@@ -202,7 +202,7 @@ const view = () => {
   const p = pr(cur), q = P3[cur], f = files(cur)[at];
   $('tb').innerHTML = files(cur).map((x, i) => `<button type="button" role="tab" id="tb${i}" aria-controls="doc" aria-selected="${i === at}" tabindex="${i === at ? 0 : -1}">${x.f}</button>`).join('');
   $('cb').textContent = [q.dir, f.f].join(' / '); $('doc').setAttribute('aria-labelledby', 'tb' + at);
-  $('doc').innerHTML = at ? `<p>${both(...f.note)}</p><pre tabindex="0"><code>${paint(f.c).split('\n').map(l => `<span class="l">${l}</span>`).join('')}</code></pre><a class="code" href="${p.url}/blob/${q.br}/${f.path}">See the whole file on GitHub</a>`
+  $('doc').innerHTML = at ? `<p>${both(...f.note)}</p><pre tabindex="0"><code>${paint(f.c).split('\n').map(l => `<span class="l">${l}</span>`).join('')}</code></pre><a class="code" href="${p.url}/blob/${q.br}/${f.path}" target="_blank" rel="noopener">See the whole file on GitHub</a>`
     : `<h3>${p.n}</h3><p>${p.d}</p><ul class="mk" aria-label="Made with">${(p.tools || made[cur]).split(', ').map(t => `<li>${t}</li>`).join('')}</ul>${q.flow ? `<div class="flow"><button type="button" class="play">${both('Show me how it works', 'Run it through')}</button><ol>${q.flow.map(s => `<li>${both(...s)}</li>`).join('')}</ol></div>` : ''}${p.url ? A.code(p) : '<a class="code" href="#contact">The code isn\'t public. Ask me about it</a>'}`;
   $('st').textContent = at ? `${f.lang}, shortened from the full file` : 'Overview of the project';
   document.querySelectorAll('#tree .cur').forEach(b => b.classList.remove('cur'));
@@ -285,29 +285,32 @@ $('case').onclick = e => {
     if (ok) { solved.add(now); tabs(); $('pic').innerHTML = pics[now](true); score(); }
     fix.classList.add(ok ? 'right' : 'wrong');
     const next = cases.findIndex((_, i) => !solved.has(i));
-    $('verdict').innerHTML = `<p>${both(...reply)}</p>${!ok ? '' : next < 0 ? `<p style="margin-top:10px"><b>${both('You solved all three. I had to fix the same problems in the real app.', 'All three solved. The other two problems are in the repo.')}</b></p><a class="btn" href="${gh}Docker-Project---Django-Notes-App">${both('See the real project', 'Read the full write-up')}</a>` : `<button class="btn" type="button" data-next="${next}">Next problem</button>`}`;
+    $('verdict').innerHTML = `<p>${both(...reply)}</p>${!ok ? '' : next < 0 ? `<p style="margin-top:10px"><b>${both('You solved all three. I had to fix the same problems in the real app.', 'All three solved. The other two problems are in the repo.')}</b></p><a class="btn" href="${gh}Docker-Project---Django-Notes-App" target="_blank" rel="noopener">${both('See the real project', 'Read the full write-up')}</a>` : `<button class="btn" type="button" data-next="${next}">Next problem</button>`}`;
   }
   const go = e.target.closest('[data-next]');
   if (go) { now = +go.dataset.next; show(); $('fix').scrollIntoView(); $('tabs').children[now].focus({ preventScroll: true }); }
 };
 show();
 
-/* ---- Skills ---- */
+/* ---- Skills, drawn like a cloud diagram. The first four are the path an update takes ---- */
 const skills = [
-  ['Renting computers', 'Cloud', { AWS: 'Computers you rent from Amazon by the hour', EC2: 'One rented computer. The notes app went online on one', S3: 'Storage for files of any size', IAM: 'Decides who can get in to what', VPC: 'A private network, closed to outsiders', RDS: 'A database that Amazon looks after', EKS: 'Kubernetes, run for you by Amazon. CloudMart is set up for it' }],
-  ['Packing apps', 'Containers', { Docker: 'Packs an app into a box that runs the same anywhere', Kubernetes: 'Looks after many of those boxes at once', Helm: 'Sets up lots of boxes at once, in the right order', Nginx: 'Greets each visitor to the notes app and passes them on to it' }],
-  ['Sending out updates', 'CI/CD', { Jenkins: 'Builds and tests every new version by itself', 'GitHub Actions': 'Does the same job as Jenkins, right next to the code', Git: 'An undo history for the whole team' }],
-  ['Writing set-ups down', 'Infrastructure as code', { Terraform: 'A written recipe that builds the computers for you', Ansible: 'Sets up many computers the same way' }],
-  ['Keeping watch', 'Monitoring', { CloudWatch: 'Raises an alarm when something looks wrong', Prometheus: 'Collects measurements, and raises an alarm if CloudMart stops answering for a minute', Grafana: 'Turns those measurements into a dashboard' }],
-  ['Keeping things safe', 'Security', { Trivy: 'Checks boxes and set-up files for known weak spots', Bandit: 'Checks Python code for risky habits' }],
-  ['Running servers', 'Linux and scripting', { Linux: 'The system most servers run on', Bash: 'For giving a server its instructions', Python: 'For small programs that do repetitive jobs' }],
-  ['Storing information', 'Databases', { PostgreSQL: 'Keeps CloudMart\'s products and orders', MySQL: 'Keeps the notes and expenses in two of my projects', MongoDB: 'Stores looser records, like documents in a folder', Redis: 'A notepad for things an app needs again in a moment' }]
+  ['Sending out updates', 'CI/CD', { Jenkins: 'Builds and tests every new version by itself', 'GitHub Actions': 'Does the same job as Jenkins, right next to the code', Git: 'An undo history for the whole team' }, 'M4 9a7 7 0 0 1 12-3l2 2M18 3v5h-5M18 13a7 7 0 0 1-12 3l-2-2M4 19v-5h5'],
+  ['Packing apps', 'Containers', { Docker: 'Packs an app into a box that runs the same anywhere', Kubernetes: 'Looks after many of those boxes at once', Helm: 'Sets up lots of boxes at once, in the right order', Nginx: 'Greets each visitor to the notes app and passes them on to it' }, 'M11 2l8 4v10l-8 4-8-4V6zM3 6l8 4 8-4M11 10v10'],
+  ['Keeping things safe', 'Security', { Trivy: 'Checks boxes and set-up files for known weak spots', Bandit: 'Checks Python code for risky habits' }, 'M11 2l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V5zM7 11l3 3 5-6'],
+  ['Renting computers', 'Cloud', { AWS: 'Computers you rent from Amazon by the hour', EC2: 'One rented computer. The notes app went online on one', S3: 'Storage for files of any size', IAM: 'Decides who can get in to what', VPC: 'A private network, closed to outsiders', RDS: 'A database that Amazon looks after', EKS: 'Kubernetes, run for you by Amazon. CloudMart is set up for it' }, 'M6 17a4 4 0 0 1 0-8 6 6 0 0 1 11-1 4.500 4.500 0 0 1 0 9z'],
+  ['Writing set-ups down', 'Infrastructure as code', { Terraform: 'A written recipe that builds the computers for you', Ansible: 'Sets up many computers the same way' }, 'M5 2h8l4 4v14H5zM8 10h6M8 14h6'],
+  ['Running servers', 'Linux and scripting', { Linux: 'The system most servers run on', Bash: 'For giving a server its instructions', Python: 'For small programs that do repetitive jobs' }, 'M2 4h18v14H2zM6 8l3 3-3 3M11 14h5'],
+  ['Storing information', 'Databases', { PostgreSQL: 'Keeps CloudMart\'s products and orders', MySQL: 'Keeps the notes and expenses in two of my projects', MongoDB: 'Stores looser records, like documents in a folder', Redis: 'A notepad for things an app needs again in a moment' }, 'M4 5c0-4 14-4 14 0v12c0 4-14 4-14 0zM4 5c0 4 14 4 14 0M4 11c0 4 14 4 14 0'],
+  ['Keeping watch', 'Monitoring', { CloudWatch: 'Raises an alarm when something looks wrong', Prometheus: 'Collects measurements, and raises an alarm if CloudMart stops answering for a minute', Grafana: 'Turns those measurements into a dashboard' }, 'M2 12h4l3-8 4 14 3-6h4']
 ];
-$('sk').innerHTML = skills.map(([p, t, list]) => `<li><h3>${both(p, t)}</h3><div class="chips">${Object.keys(list).map(n => `<button type="button" aria-pressed="false">${n}</button>`).join('')}</div><p class="say" role="status"></p></li>`).join('');
+$('sk').innerHTML = skills.map(([p, t, list, icon]) => `<li><h3><svg viewBox="0 0 22 22" aria-hidden="true"><path d="${icon}"/></svg>${both(p, t)}</h3><div class="chips">${Object.keys(list).map(n => `<button type="button" aria-pressed="false">${n}</button>`).join('')}</div><p class="say" role="status"></p></li>`).join('');
 $('sk').onclick = e => { const b = e.target.closest('button'); if (!b) return; const on = b.getAttribute('aria-pressed') !== 'true', li = b.closest('li'), n = b.textContent; $('sk').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b && on)); $('sk').querySelectorAll('.say').forEach(x => { x.textContent = ''; }); if (on) li.querySelector('.say').innerHTML = `<b>${n}</b> ${skills[[...$('sk').children].indexOf(li)][2][n]}.`; };
 
 /* ---- Courses ---- */
-$('cs').innerHTML = [['Security', '#b93019', [['CNSP, Certified Network Security Practitioner', 'The SecOps Group'], ['Google Cybersecurity Professional', 'Coursera'], ['Automate Cybersecurity Tasks with Python', 'Coursera']]], ['DevOps and cloud', '#14596a', [['DevOps Zero to Hero', 'KodeKloud'], ['AWS Cloud Practitioner', '', 1], ['AWS AI Practitioner', '', 1]]], ['Linux and networks', '#27648b', [['CompTIA Linux+ course', 'ITPro / ACI Learning'], ['CompTIA Network+ course', 'LinkedIn Learning']]]].map(([h, c, l]) => `<div style="--c:${c}"><h3>${h}</h3><ul>${l.map(([n, by, now]) => `<li><b>${n}</b>${now ? '<em>In progress</em>' : `<span>${by}</span>`}</li>`).join('')}</ul></div>`).join('');
+const courses = [['Security', [['CNSP, Certified Network Security Practitioner', 'The SecOps Group'], ['Google Cybersecurity Professional', 'Coursera'], ['Automate Cybersecurity Tasks with Python', 'Coursera']]], ['DevOps and cloud', [['DevOps Zero to Hero', 'KodeKloud'], ['AWS Cloud Practitioner', '', 1], ['AWS AI Practitioner', '', 1]]], ['Linux and networks', [['CompTIA Linux+ course', 'ITPro / ACI Learning'], ['CompTIA Network+ course', 'LinkedIn Learning']]]];
+const going = courses.flatMap(c => c[1]).filter(c => c[2]).length, total = courses.flatMap(c => c[1]).length;
+const tick = '<svg viewBox="0 0 24 24" role="img" aria-label="Completed"><circle cx="12" cy="12" r="12" fill="#1c7a4a"/><path d="M6.500 12.500l4 4 7-8" fill="none" stroke="#fff" stroke-width="2.600"/></svg>', busy = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#ecd9a8" stroke-width="4"/><path d="M12 2a10 10 0 0 1 10 10" fill="none" stroke="#a86400" stroke-width="4"/></svg>';
+$('cs').innerHTML = `<p class="sum">${tick.replace('role="img" aria-label="Completed"', 'aria-hidden="true"')}<span>${total - going} completed</span>${busy}<span>${going} in progress</span></p>${courses.map(([h, l]) => `<div><h3>${h}</h3><ul>${l.map(([n, by, now]) => `<li>${now ? busy : tick}<div><b>${n}</b>${now ? '<em>In progress</em>' : `<span>${by}</span>`}</div></li>`).join('')}</ul></div>`).join('')}`;
 
 /* ---- Footer harbour ---- */
 $('hire').innerHTML = A.hire; $('ml').href = 'mailto:' + A.mail; $('ml').textContent = A.mail; $('li').href = A.linkedin; $('gh').href = A.github;
@@ -321,11 +324,64 @@ const addShip = (secs, gone, b) => {
 addShip(64, .22, 13); addShip(47, .7, 8);
 $('ad').onclick = () => addShip(26 + ships * 5 % 17, still ? .5 : .04, 7 + ships * 5 % 9);
 new IntersectionObserver(([e]) => $('hb').classList.toggle('off', !e.isIntersecting)).observe($('hb'));
+/* ---- Email draft ---- */
+$('note').onsubmit = e => {
+  e.preventDefault(); const n = $('nn').value.trim(), m = $('nm').value.trim(); if (!m) { $('nm').value = ''; $('nm').reportValidity(); return; }
+  const a = document.createElement('a'); a.target = '_blank'; a.rel = 'noopener';
+  a.href = `mailto:${A.mail}?subject=${encodeURIComponent(n ? `Message from ${n}` : 'Message from your portfolio')}&body=${encodeURIComponent(m + (n ? `\n\n${n}` : ''))}`;
+  a.click(); $('ns').textContent = `Draft created. If nothing opened, write to ${A.mail}.`;
+};
+
+/* ---- Ask about me: answers come from the list below and the lists above. Nothing is sent anywhere ---- */
+const site = (t, id) => [t, () => { shutAsk(); document.getElementById(id).scrollIntoView(); }], mailMe = ['Email me', 'mailto:' + A.mail];
+const code1 = k => [`Open ${pr(k).n}`, () => { shutAsk(); if (k !== cur || innerWidth <= 900) $('tree').querySelector(`.pj[data-k="${k}"]`).click(); $('ide').scrollIntoView(); }];
+const talk = [
+  [/salary|ctc|\bpay\b|notice period|phone|mobile|whatsapp|\bcall\b|resume|\bcv\b|visa|relocat|remote/, 'That isn\'t on this site. Send me an email and I\'ll answer you there.', [mailMe]],
+  [/certif|course|training|\bcnsp\b|comptia/, `I've completed ${total - going} courses, covering security, DevOps, Linux and networks. ${courses.flatMap(c => c[1]).filter(c => c[2]).map(c => c[0]).join(' and ')} are in progress.`, [site('See all courses', 'courses')]],
+  [/educat|degree|college|universit|study|studied|graduat|cgpa|grade|b\.?tech/, 'I have a B.Tech in Computer Science and Engineering (Artificial Intelligence) from Nutan College of Engineering and Research, Pune. I graduated in June 2025 with a CGPA of 7.5.', [site('See my education', 'study')]],
+  [/award|achiev/, 'I received a Performance Award at Cogitate in July 2026.', [site('See my work', 'work')]],
+  [/linkedin|github(?! action)|profile/, 'You can find me on both. Each link opens in a new tab.', [['LinkedIn', A.linkedin], ['GitHub', A.github]]],
+  [/hire|hiring|availab|open to|looking|switch|next role|full.?time|freelanc|opportunit|interview|\bjoin\b/, 'I\'m switching full time to DevOps, cloud, SRE and DevSecOps. If you have a role in mind, email me.', [mailMe, site('See my work', 'work')]],
+  [/contact|e-?mail|reach|message|talk to/, `The best way is email: ${A.mail}`, [mailMe, ['LinkedIn', A.linkedin]]],
+  [/where|locat|\bcity\b|based|live/, 'I\'m in Pune and Navi Mumbai.', []],
+  [/broke|broken|incident|problem|fail|outage|troubleshoot|debug|challeng/, 'Five things went wrong while I put the notes app online. A locked port, a full disk and vanishing data were three of them, and you can try fixing those here.', [site('Try the three problems', 'fix'), code1('Notes app')]],
+  [/project|portfolio|\bbuilt\b|\bbuild\b|\bmade\b/, `There are ${all.length} projects here. CloudMart is the largest: a practice online shop with its whole set-up written as code.`, ['CloudMart', 'Notes app', 'Expense tracker'].map(code1)],
+  [/skill|tool|tech|stack|\bknow\b/, `The Skills section has ${skills.reduce((n, s) => n + Object.keys(s[2]).length, 0)} tools in ${skills.length} groups. Ask me about any one of them.`, [site('See my skills', 'skills')]],
+  [/work|\bjob\b|experience|compan|cogitate|role|years|\bdo you do\b|responsib/, 'I\'ve been an Associate QA-DevOps Engineer at Cogitate Technology Solutions, Navi Mumbai, since July 2025. I look after the pipelines that build, test and send out new versions, and I support the apps on AWS.', [site('See my work', 'work')]],
+  [/what is devops|devops mean|\bdevops\b/, 'DevOps is the work of getting new software out quickly and safely, then keeping it running. The crane at the top of this page shows the idea.', [site('Work the crane', 'top')]],
+  [/\bsre\b|reliab/, 'SRE stands for site reliability engineering: keeping software running, and finding out why when it stops.', [site('Try three real problems', 'fix')]],
+  [/who|about|yourself|aman|introduc/, 'I\'m Aman Maner, a DevOps engineer in Pune and Navi Mumbai. I get new software out safely, and back again if it breaks.', [site('See my work', 'work'), code1('CloudMart')]],
+  [/^(hi|hello|hey|namaste|good (morning|evening|afternoon))\b/, 'Hello. Ask me about my work, projects, skills or education.', []],
+  [/thank/, 'You\'re welcome.', []]
+];
+const alias = { Kubernetes: 'kubernetes|k8s', PostgreSQL: 'postgres\\w*', MongoDB: 'mongo\\w*', 'GitHub Actions': 'github actions?', AWS: 'aws|amazon' };
+const known = Object.assign({}, ...skills.map(s => s[2]), { Kubernetes: 'Runs an app\'s containers across several computers and restarts any that stop' }), rx = n => new RegExp(`\\b(${alias[n] || n.toLowerCase()})\\b`);
+const names = { CloudMart: /cloud ?mart/, 'Notes app': /notes? app|django/, 'Expense tracker': /expense|spring/, 'CI/CD pipeline': /jenkins pipeline/, Incident: /incident (management|platform)/, CVE: /\bcves?\b/, NoteDeck: /note ?deck/, Human: /human|people count/, Camouflage: /camouflage/ };
+const usedIn = n => Object.keys(P3).filter(k => (n === 'Kubernetes' ? /\beks\b/ : rx(n)).test((pr(k).tools || made[k]).toLowerCase()));
+const words = h => { const d = document.createElement('div'); d.innerHTML = h; d.querySelectorAll(document.documentElement.dataset.mode === 'tech' ? '.p' : '.t').forEach(x => x.remove()); return d.textContent; };
+const reply = raw => {
+  const s = raw.toLowerCase().trim(), hit = talk.find(t => t[0].test(s)), first = hit && talk.indexOf(hit) < 2 ? hit : 0;
+  if (first) return first.slice(1);
+  const k = Object.keys(names).find(x => names[x].test(s)); if (k) return [`${pr(k).n}: ${words(pr(k).d)}`, [code1(k)]];
+  const t = Object.keys(known).filter(n => rx(n).test(s)).slice(0, 3);
+  if (t.length) { const at = [...new Set(t.flatMap(usedIn))].slice(0, 3); return [t.map(n => `${n}: ${tools[n] ? tools[n][document.documentElement.dataset.mode === 'tech' ? 1 : 0] : known[n] + '.'}`).join(' ') + (at.length ? ` You can see it in ${at.length > 1 ? 'these projects' : 'this project'}.` : ''), at.length ? at.map(code1) : [site('See my skills', 'skills')]]; }
+  const g = [/ci\/?cd|pipeline/, /container/, /secur|devsecops/, /cloud/, /infrastructure|\biac\b/, /script|server/, /database|\bsql\b/, /monitor|observab/].findIndex(r => r.test(s));
+  if (g > -1 && (!hit || /skill|experience|devops mean|built/.test(hit[0].source))) return [`${skills[g][1]}: ${Object.keys(skills[g][2]).join(', ')}. Ask me about any of them.`, [site('See my skills', 'skills')]];
+  return hit ? hit.slice(1) : ['I don\'t have an answer to that here. Try asking about my work, projects, skills or education, or send me an email.', [mailMe]];
+};
+const line = (t, c) => { const p = document.createElement('p'); p.className = c; p.textContent = t; $('al').append(p); return p; };
+const go = list => { if (!list.length) return; const d = document.createElement('div'); d.className = 'go'; list.forEach(([t, to]) => { const b = document.createElement(typeof to === 'string' ? 'a' : 'button'); b.textContent = t; if (typeof to === 'string') { b.href = to; b.target = '_blank'; b.rel = 'noopener'; } else { b.type = 'button'; b.onclick = to; } d.append(b); }); $('al').append(d); };
+const askMe = t => { const q = line(t, 'q'), [a, l] = reply(t); line(a, 'a'); go(l); $('al').scrollTop = q.offsetTop - $('al').offsetTop - 12; };
+const openAsk = () => { $('ask').hidden = false; $('askb').setAttribute('aria-expanded', true); if (!$('al').children.length) { line('What would you like to know? Pick a question or type your own.', 'a'); go(['What do you do at work?', 'Have you used Kubernetes?', 'What broke, and how did you fix it?', 'Are you looking for a new role?'].map(t => [t, () => { askMe(t); $('aq').focus({ preventScroll: true }); }])); } $('aq').focus({ preventScroll: true }); };
+const shutAsk = () => { $('ask').hidden = true; $('askb').setAttribute('aria-expanded', false); $('askb').focus({ preventScroll: true }); };
+$('askb').onclick = openAsk; $('askx').onclick = shutAsk;
+$('ask').onkeydown = e => { if (e.key === 'Escape') shutAsk(); };
+$('af').onsubmit = e => { e.preventDefault(); const t = $('aq').value.trim(); if (t) askMe(t); $('aq').value = ''; $('aq').focus({ preventScroll: true }); };
 A.start(); follow();
 
 /* ---- Menu that stays in reach once the first screen has gone ---- */
 const dock = $('dock'), secs = [...dock.querySelectorAll('nav a')].map(a => [a, document.querySelector(a.hash)]);
-const where = () => { const on = document.querySelector('.first').getBoundingClientRect().bottom < 60; dock.classList.toggle('on', on); dock.inert = !on; dock.classList.toggle('end', $('contact').getBoundingClientRect().top < innerHeight); let now = null; secs.forEach(([a, s]) => { if (s.getBoundingClientRect().top < innerHeight * .4) now = a; }); if (scrollY + innerHeight > document.documentElement.scrollHeight - 80) now = secs.at(-1)[0]; secs.forEach(([a]) => a === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
+const where = () => { const on = document.querySelector('.first').getBoundingClientRect().bottom < 60; dock.classList.toggle('on', on); dock.inert = !on; $('askb').classList.toggle('on', on); dock.classList.toggle('end', $('contact').getBoundingClientRect().top < innerHeight); let now = null; secs.forEach(([a, s]) => { if (s.getBoundingClientRect().top < innerHeight * .4) now = a; }); if (scrollY + innerHeight > document.documentElement.scrollHeight - 80) now = secs.at(-1)[0]; secs.forEach(([a]) => a === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
 addEventListener('scroll', where, { passive: true }); where();
 
 /* ---- No star sits behind words: hide the ones that would ---- */
