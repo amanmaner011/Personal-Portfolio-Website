@@ -9,12 +9,12 @@ const A = (() => {
     job: { title: 'Associate QA-DevOps Engineer', at: 'Cogitate Technology Solutions, Navi Mumbai', when: 'July 2025 to present', proud: [['Performance Award', 'July 2026'], ['About 30% less manual work', both('I handed the repetitive jobs to small programs.', 'Repetitive tasks automated in Python and Bash.')]] },
     work: [
       ['Sending out updates', 'Pipelines', 'I look after the automatic line that builds, tests and sends out new versions.', 'Maintain Jenkins and GitHub Actions pipelines for build, test and deploy, with rollback.'],
-      ['Keeping apps healthy', 'Cloud', 'I run the apps on computers rented from Amazon, and keep them healthy.', 'Deploy and support apps on AWS: EC2, S3, IAM, VPC, RDS and CloudWatch.'],
-      ['Finding problems early', 'Troubleshooting', 'I find problems before customers do, and trace them to the real cause.', 'Check releases before they ship, and trace failures through Linux logs to the root cause.']
+      ['Keeping apps healthy', 'Cloud', 'I put the apps on computers rented from Amazon and look after them there.', 'Deploy and support apps on AWS: EC2, S3, IAM, VPC, RDS and CloudWatch.'],
+      ['Finding problems early', 'Troubleshooting', 'I check each version before it goes out. When something fails, I read the logs until I find the cause.', 'Check releases before they ship, and trace failures through Linux logs to the root cause.']
     ].map(([kp, kt, p, t]) => ({ k: both(kp, kt), d: both(p, t) })),
     featured: [
       ['CloudMart', 'cloudmart-devops', 'A practice online shop, built to learn what happens behind a real one. The whole set-up is written down as code, so it can be rebuilt from scratch.', 'A React, Flask and PostgreSQL shop, set up to run on EKS. Terraform covers separate dev and prod environments. GitHub Actions tests, scans with Trivy and Bandit, then deploys with Helm.', 'Terraform, EKS, Helm, GitHub Actions, Trivy, Prometheus, Grafana'],
-      ['Notes app', 'Docker-Project---Django-Notes-App', 'I took a simple notes app, packed each part into its own box and put it online. Plenty went wrong on the way, and I wrote all of it down.', 'An existing Django app that I containerised and deployed on EC2 with Compose. The README logs each problem, including a build cache that filled the 8 GB root volume.', 'Docker Compose, EC2, Nginx, Gunicorn, Django, MySQL'],
+      ['Notes app', 'Docker-Project---Django-Notes-App', 'I took a simple notes app, packed each part into its own box and put it online. Five things went wrong on the way, and I wrote each one down.', 'An existing Django app that I containerised and deployed on EC2 with Compose. The README logs each problem, including a build cache that filled the 8 GB root volume.', 'Docker Compose, EC2, Nginx, Gunicorn, Django, MySQL'],
       ['Expense tracker', 'Docker-MultiStage-Expense-Tracker', 'An app for tracking what you spend. I packed it so only what it needs to run gets shipped, like sending the cake without the kitchen.', 'A Spring Boot app with a multi-stage build. The final image carries only the Java runtime and the app, which waits for MySQL to pass its health check.', 'Docker multi-stage, Compose, Spring Boot, MySQL']
     ].map(([n, r, p, t, tools]) => ({ n, url: gh + r, d: both(p, t), tools })),
     others: [
@@ -25,7 +25,7 @@ const A = (() => {
       ['Human detection', 'Spots and counts people in live video.', 'Detection and tracking with YOLOv8 and OpenCV.', 'Robust-Human-Detection-Tracking-Counting'],
       ['Camouflage detection', 'Picks out people in video footage.', 'YOLOv8 segmentation and tracking.', 'Camouflage-Detection']
     ].map(([n, p, t, r]) => ({ n, url: r && gh + r, d: both(p, t) })),
-    hire: both('Need someone to keep things running?', 'Hiring for DevOps, cloud or SRE?') + ' I\'m in Pune and Navi Mumbai.'
+    hire: both('If you need someone to look after your software, send me an email.', 'Email me about DevOps, cloud or SRE roles.') + ' I\'m in Pune and Navi Mumbai.'
   };
   data.code = p => p.url ? `<a class="code" href="${p.url}" aria-label="${p.n} code on GitHub">View the code</a>` : '';
   /* The email is put together here so there is one place to change it */
@@ -63,16 +63,16 @@ let sk0 = 'night'; try { if (['morning', 'sunset'].includes(localStorage.sky)) s
 const W = 120, H = 50;
 const box = (x, y, c, t = '', ink = '#fff') => `<g transform="translate(${x} ${y})"><path d="M0 0h${W}v${H}H0z" fill="${c}"/><path d="${[...Array(11)].map((_, i) => `M${10 + i * 10} 5v40`).join('')}" stroke="#000" stroke-opacity=".12" stroke-width="3"/><path d="M0 0h${W}v4H0z" fill="#fff" opacity=".3"/><path d="M0 42h${W}v8H0z" opacity=".18"/><text x="60" y="33" fill="${ink}">${t}</text></g>`;
 const tools = {
-  Linux: ['The basic system most of the internet runs on. It is where I spend my working day.', 'Where I read logs, check processes and disks, and trace failures to the root cause.'],
+  Linux: ['The system most servers run on. I read its logs to find out why something failed.', 'Where I read logs, check processes and disks, and trace failures to the root cause.'],
   Docker: ['Packs an app into a sealed box with everything it needs, so it runs the same anywhere.', 'Multi-stage builds, Compose stacks with health checks, and release checks at work.'],
   AWS: ['Computers you rent from Amazon by the hour, so you need not buy your own.', 'EC2, S3, IAM, VPC, RDS and CloudWatch at work. EKS and ECR in CloudMart.'],
-  Python: ['A programming language that reads almost like English. I use it to hand chores to the computer.', 'Automation scripts at work, plus Flask, FastAPI and Django projects.'],
+  Python: ['A programming language. I use it to write small programs that do repetitive jobs.', 'Automation scripts at work, plus Flask, FastAPI and Django projects.'],
   Git: ['An undo history for a whole team. Every change is saved with a name and a reason.', 'Every pipeline I run starts from a push or a pull request.'],
   Terraform: ['A written recipe for a whole set of computers. Run it, and they are built for you.', 'Modules for VPC, EKS, RDS and ECR, shared by dev and prod in CloudMart.'],
   Helm: ['An instruction sheet for setting up lots of boxes at once, in the right order.', 'The CloudMart chart covers deployments, autoscaling, ingress and network policy.'],
   Jenkins: ['Builds and tests every new version by itself.', 'Build, test and deploy pipelines started by GitHub webhooks, with scripted rollback.'],
-  Grafana: ['A car dashboard, but for software. One look tells you if something is wrong.', 'Dashboards on top of Prometheus metrics in CloudMart.'],
-  Ansible: ['Sets up many computers the same way, so you never do it by hand.', 'Playbooks that set up EC2 hosts and deploy the app in CloudMart.'],
+  Grafana: ['Puts an app\'s measurements on one screen, like a car dashboard.', 'Dashboards on top of Prometheus metrics in CloudMart.'],
+  Ansible: ['Sets up many computers the same way, so nobody has to do it by hand.', 'Playbooks that set up EC2 hosts and deploy the app in CloudMart.'],
   MySQL: ['A filing cabinet where an app keeps its information.', 'Backs the notes app and the expense tracker, on named volumes with health checks.'],
   Nginx: ['The receptionist. It greets each visitor and sends them to the right place.', 'Reverse proxy in front of Gunicorn in the notes app.'],
   Redis: ['A notepad kept within reach, for things the app needs again in a moment.', 'Part of the data layer in my incident management platform.']
@@ -136,7 +136,7 @@ $('ship').onclick = async () => {
   await run(1, ['Trying it out to see if everything works.', 'Running the tests.'], () => move(QUAY, UP, 850));
   await run(2, ['Inspecting it for security holes.', 'Scanning for vulnerabilities.'], () => move(GAP, UP, 900));
   if (bad) {
-    mark(3, 'on'); say('About to load it. One last question: are you OK?', 'Starting the new version and polling its health endpoint.'); await wait(900);
+    mark(3, 'on'); say('Checking that it works before loading it.', 'Starting the new version and polling its health endpoint.'); await wait(900);
     mark(3, ''); mark(4, 'bad'); say('No answer. It\'s broken, so it never gets on the ship.', 'Health check failed. Dropping the bad build.');
     await fall();
     say(`Everyone is still using version ${live}, and nobody noticed.`, `Rolled back. Version ${live} never stopped serving.`);
@@ -227,8 +227,8 @@ const cases = [
   { tab: ['The shop nobody can enter', 'Site unreachable'],
     say: ['"I put my app online, but nobody can open it. For everyone it just loads forever."', 'The stack is deployed on EC2. From outside, requests to port 80 time out.'],
     clues: [
-      [['Is the app switched on?', 'Check the containers'], ['Yes. Every part of it is running happily.', '$ docker compose ps\nnginx_cont    Up\ndjango_cont   Up\ndb_cont       Up']],
-      [['Does it work from inside the building?', 'Request it from the instance'], ['Yes. Sitting at the computer itself, the app opens perfectly.', '$ curl -I http://localhost\nHTTP/1.1 200 OK']],
+      [['Is the app switched on?', 'Check the containers'], ['Yes. Every part of it is running.', '$ docker compose ps\nnginx_cont    Up\ndjango_cont   Up\ndb_cont       Up']],
+      [['Does it work from inside the building?', 'Request it from the instance'], ['Yes. Sitting at the computer itself, the app opens.', '$ curl -I http://localhost\nHTTP/1.1 200 OK']],
       [['Look at the front door', 'Check the security group'], ['Only the staff entrance is unlocked. The door for visitors is still locked.', 'Inbound rules\nSSH   TCP   22']]],
     fixes: [
       [['Turn it off and on again', 'Restart the stack'], ['It was already running, so nothing changes. Visitors are still stuck outside.', 'The containers were healthy. The packets never reach them.']],
@@ -239,7 +239,7 @@ const cases = [
     clues: [
       [['Read the error message', 'Read the build output'], ['It says there is no space left.', 'E: ... /var/cache/apt/archives/\nno space left on device']],
       [['Check how full the cupboard is', 'Check the disk'], ['Completely full. It\'s a small cupboard, and the app itself takes up little of it.', '$ df -h /\nSize   Use%\n8.0G   100%']],
-      [['See what is filling it', 'See what Docker is keeping'], ['Leftovers. Each update quietly kept a copy of the old one, and nobody ever threw them out.', '$ docker system df\nImages        mostly reclaimable\nBuild Cache   mostly reclaimable']]],
+      [['See what is filling it', 'See what Docker is keeping'], ['Leftovers. Each update kept a copy of the old one, and nobody threw them out.', '$ docker system df\nImages        mostly reclaimable\nBuild Cache   mostly reclaimable']]],
     fixes: [
       [['Buy a bigger cupboard', 'Grow the volume'], ['It works for a while. Then the leftovers fill that one too, and you pay more each month.', 'Buys time. The cache keeps growing, so it fills up again.']],
       [['Throw out the old leftovers', 'Prune unused images and build cache'], ['That\'s it. I cleared out the old copies and the update went straight through.', 'Right. docker system prune -a and docker builder prune cleared it, checked with df -h. Named volumes are left alone, so the data is safe.'], 1],
@@ -252,7 +252,7 @@ const cases = [
       [['Do they survive a short nap?', 'Restart without recreating'], ['Yes. If the app only pauses, the notes stay. They go only when its box is swapped for a new one.', '$ docker compose restart db\nThe rows are still there.']]],
     fixes: [
       [['Keep the notes in a notebook outside the box', 'Mount a named volume at /var/lib/mysql'], ['That\'s it. Now the box can be swapped as often as you like, and the notebook stays on the shelf.', 'Right. mysql-data:/var/lib/mysql outlives the container, so rebuilds keep the data.'], 1],
-      [['Never update the app again', 'Stop recreating containers'], ['The notes are safe, but the app never improves, and one crash still wipes them.', 'Containers are meant to be replaced. The data should not depend on them.']],
+      [['Never update the app again', 'Stop recreating containers'], ['The notes stay only until that box has to be replaced, and the app never improves.', 'Containers are meant to be replaced. The data should not depend on them.']],
       [['Take a photo of the whiteboard each night', 'Add a nightly dump'], ['A good habit, and worth having too. But you still lose everything written since the last photo.', 'Do this as well. On its own, each rebuild still loses the rows since the last dump.']]] }
 ];
 const pics = [
